@@ -1,0 +1,25 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D11
+name: Hours and overtime
+tier: growth
+release: V1.1
+question_patterns:
+- cut hours
+- overtime
+- staff schedule
+required_inputs:
+- PayrollSchedule
+- RevenueSeries
+- CashPosition
+optional_inputs: []
+options_template:
+- keep
+- trim 10%
+- add overtime
+objective: match labour total to demand within breach risk
+tripwires:
+- labour % above target
+check_back_days:
+- 14
+- 30
+engine_model: hours

@@ -1,0 +1,20 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: base.py (core only). Data only; no code.
+key: any
+family: Any other business
+seeded_from: base.py (core only)
+drivers:
+- revenue a week
+kpis:
+- Cash
+- Revenue
+- Gross margin %
+- Days sales outstanding
+decision_presets:
+- D00
+- D01
+- D05
+seasonality_hint: none assumed; learned from your revenue history
+vocab:
+  customer: Customer
+  sale: Sale
+  direct_cost: Direct cost

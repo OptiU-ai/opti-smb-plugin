@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: professional_services.py. Data only; no code.
+key: professional_services
+family: Professional services
+seeded_from: professional_services.py
+drivers:
+- retainer months
+- average retainer
+- hours billed
+- average rate
+kpis:
+- Revenue
+- Utilisation %
+- Effective rate
+- Retainer share %
+- Days sales outstanding
+decision_presets:
+- D08
+- D09
+- D06
+seasonality_hint: flat, with December and August dips
+vocab:
+  customer: Client
+  sale: Engagement
+  direct_cost: Billable staff and travel

@@ -1,0 +1,26 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D00
+name: General money decision
+tier: essentials
+release: V1.0
+question_patterns:
+- should I
+- what should I do about
+- is it a good idea to
+required_inputs:
+- CashPosition
+- Payable[]
+- Receivable[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+options_template:
+- do it
+- do not do it
+- do a smaller version
+objective: minimise odds of breaching the cash floor at the same expected cost
+tripwires:
+- cash < floor in any week at P10
+check_back_days:
+- 30
+engine_model: general_options

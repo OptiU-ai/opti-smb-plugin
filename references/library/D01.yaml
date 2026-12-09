@@ -1,0 +1,27 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D01
+name: Set a safe cash floor
+tier: essentials
+release: V1.0
+question_patterns:
+- what is a safe cash balance
+- how much cash should I keep
+- cash floor
+required_inputs:
+- CashPosition
+- Payable[]
+- Receivable[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+options_template:
+- keep current floor
+- raise floor
+- lower floor
+objective: lowest floor that keeps odds of a payroll miss under the owner's limit
+tripwires:
+- payroll week below floor at P10
+check_back_days:
+- 30
+- 90
+engine_model: cash_floor

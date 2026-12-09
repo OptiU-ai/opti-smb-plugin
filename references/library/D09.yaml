@@ -1,0 +1,26 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D09
+name: Hire
+tier: growth
+release: V1.1
+question_patterns:
+- should I hire
+- can I afford another person
+required_inputs:
+- CashPosition
+- PayrollSchedule
+- RevenueSeries
+optional_inputs:
+- Payable[]
+options_template:
+- hire now
+- hire next quarter
+- contractor
+objective: maximise capacity within breach risk limit
+tripwires:
+- cash < floor
+- revenue below plan 2 weeks
+check_back_days:
+- 30
+- 90
+engine_model: hire

@@ -1,0 +1,25 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D07
+name: Discount
+tier: growth
+release: V1.1
+question_patterns:
+- should I discount
+- run a sale
+- promo
+required_inputs:
+- ProductRevenue
+- CashPosition
+optional_inputs:
+- costs
+options_template:
+- no discount
+- 10% off
+- bundle
+objective: maximise expected margin net of discount
+tripwires:
+- margin below floor
+check_back_days:
+- 14
+- 30
+engine_model: discount

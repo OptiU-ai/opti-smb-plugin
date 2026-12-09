@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: base.py + SDK replen.py (new). Data only; no code.
+key: makers
+family: Makers & light manufacturing
+seeded_from: base.py + SDK replen.py (new)
+drivers:
+- units a week
+- average unit price
+- batch size
+- bill-of-materials cost per unit
+kpis:
+- Units made
+- Gross margin %
+- Batch yield %
+- Weeks of materials cover
+- Lead time
+decision_presets:
+- D10
+- D05
+- D03
+seasonality_hint: wholesale order seasons ahead of retail Q4
+vocab:
+  customer: Buyer
+  sale: Order
+  direct_cost: Materials and production labour

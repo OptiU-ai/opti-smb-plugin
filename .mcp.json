@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "opti": {
+      "type": "http",
+      "url": "https://mcp.smb.optiu.ai/mcp"
+    },
+    "opti-connect": {
+      "type": "http",
+      "url": "https://connect.smb.optiu.ai/mcp"
+    }
+  }
+}

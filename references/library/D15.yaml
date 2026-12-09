@@ -1,0 +1,21 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D15
+name: Channel cut
+tier: pro
+release: V1.2
+question_patterns:
+- cut a channel
+- is this ad channel worth it
+required_inputs:
+- ChannelSeries
+optional_inputs: []
+options_template:
+- keep
+- cut
+- halve
+objective: maximise net return
+tripwires:
+- revenue drop > expected
+check_back_days:
+- 30
+engine_model: channel_cut

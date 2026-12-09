@@ -1,0 +1,27 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D08
+name: 'Collections: who to chase'
+tier: essentials
+release: V1.0
+question_patterns:
+- who owes me
+- which invoices to chase
+- early payment discount
+required_inputs:
+- CashPosition
+- Receivable[]
+- RevenueSeries
+optional_inputs:
+- customer history
+options_template:
+- chase oldest first
+- chase largest first
+- optimizer list
+objective: maximise expected cash in by week
+tripwires:
+- invoice > 60 days
+- customer concentration > 30%
+check_back_days:
+- 14
+- 30
+engine_model: ar_collections

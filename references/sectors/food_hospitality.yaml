@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: base.py (new). Data only; no code.
+key: food_hospitality
+family: Food & hospitality
+seeded_from: base.py (new)
+drivers:
+- covers a week
+- average check
+- food cost %
+- labour %
+kpis:
+- Covers
+- Average check
+- Food cost %
+- Labour % of sales
+- Waste %
+decision_presets:
+- D05
+- D01
+- D11
+seasonality_hint: weekend and holiday peaks; summer patio seasons
+vocab:
+  customer: Guest
+  sale: Cover
+  direct_cost: Food & beverage cost

@@ -1,0 +1,30 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D05
+name: When to pay which bills
+tier: essentials
+release: V1.0
+question_patterns:
+- which bills should I pay
+- can I delay
+- pay plan
+- vendor raised
+required_inputs:
+- CashPosition
+- Payable[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+- vendor terms
+options_template:
+- pay all now
+- pay by due date
+- optimizer plan
+objective: minimise late fees plus cash-floor breach risk
+tripwires:
+- cash < floor
+- vendor price +5% vs 90-day average
+- duplicate bill
+check_back_days:
+- 14
+- 30
+engine_model: ap_pay_timing

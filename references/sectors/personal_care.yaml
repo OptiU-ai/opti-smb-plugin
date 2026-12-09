@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: base.py (new). Data only; no code.
+key: personal_care
+family: Personal care
+seeded_from: base.py (new)
+drivers:
+- appointments a week
+- average ticket
+- chair utilisation %
+- retail attach %
+kpis:
+- Appointments
+- Average ticket
+- Chair utilisation %
+- Retail attach %
+- Rebook %
+decision_presets:
+- D11
+- D06
+- D05
+seasonality_hint: pre-holiday and wedding-season peaks
+vocab:
+  customer: Client
+  sale: Appointment
+  direct_cost: Products and stylist commission

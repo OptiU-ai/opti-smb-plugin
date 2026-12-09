@@ -1,0 +1,22 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D12
+name: Subscription cuts
+tier: growth
+release: V1.1
+question_patterns:
+- which subscriptions to cancel
+- software costs
+required_inputs:
+- Payable[]
+- CashPosition
+optional_inputs: []
+options_template:
+- keep all
+- cut unused
+- consolidate
+objective: minimise recurring cost without losing used tools
+tripwires:
+- recurring cost +10%
+check_back_days:
+- 30
+engine_model: subscription_cuts

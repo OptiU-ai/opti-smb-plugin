@@ -1,0 +1,23 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D13
+name: Stock levels
+tier: pro
+release: V1.2
+question_patterns:
+- how much stock
+- am I overstocked
+required_inputs:
+- SkuSeries
+- CashPosition
+optional_inputs:
+- lead times
+options_template:
+- current
+- lean
+- safety
+objective: balance service level and cash
+tripwires:
+- weeks of cover > 12
+check_back_days:
+- 30
+engine_model: stock_levels

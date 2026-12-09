@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: retail.py. Data only; no code.
+key: retail
+family: Retail & e-commerce
+seeded_from: retail.py
+drivers:
+- transactions a year
+- average basket
+- orders a year
+- average order
+kpis:
+- Sales
+- Transactions
+- Average basket
+- Merchandise margin %
+- Shrink %
+decision_presets:
+- D05
+- D10
+- D06
+seasonality_hint: Q4 peak (December about 2x a spring month), January-February trough
+vocab:
+  customer: Shopper
+  sale: Transaction
+  direct_cost: Cost of goods sold

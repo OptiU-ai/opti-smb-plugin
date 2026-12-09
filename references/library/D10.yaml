@@ -1,0 +1,24 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D10
+name: Reorder
+tier: pro
+release: V1.2
+question_patterns:
+- what should I reorder
+- order more stock
+required_inputs:
+- SkuSeries
+- CashPosition
+optional_inputs:
+- lead times
+options_template:
+- reorder to par
+- optimizer plan
+- skip
+objective: minimise stockout plus cash tied up
+tripwires:
+- stockout risk > 10%
+check_back_days:
+- 14
+- 30
+engine_model: reorder

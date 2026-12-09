@@ -1,0 +1,25 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D06
+name: Price change
+tier: growth
+release: V1.1
+question_patterns:
+- raise prices
+- price increase
+- am I too cheap
+required_inputs:
+- ProductRevenue
+- CashPosition
+optional_inputs:
+- costs
+options_template:
+- hold price
+- raise 3%
+- raise 7%
+objective: maximise expected margin with volume risk
+tripwires:
+- units -10% vs baseline
+check_back_days:
+- 30
+- 60
+engine_model: price_change

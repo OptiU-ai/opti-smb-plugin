@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: healthcare_clinics.py. Data only; no code.
+key: health_wellness
+family: Health & wellness
+seeded_from: healthcare_clinics.py
+drivers:
+- visits a year
+- net revenue per visit
+- self-pay visits
+- average payment
+kpis:
+- Visits
+- Net revenue per visit
+- Denial rate %
+- No-show rate %
+- Payer mix
+decision_presets:
+- D08
+- D11
+- D01
+seasonality_hint: January deductible reset dip; autumn high
+vocab:
+  customer: Patient payer
+  sale: Visit
+  direct_cost: Supplies and clinical labour

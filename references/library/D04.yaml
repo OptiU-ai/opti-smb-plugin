@@ -1,0 +1,25 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D04
+name: Tax set-aside
+tier: growth
+release: V1.1
+question_patterns:
+- how much for taxes
+- quarterly estimate
+- set aside for tax
+required_inputs:
+- CashPosition
+- TrialBalanceLine[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+options_template:
+- set aside %
+- set aside fixed
+- catch-up
+objective: cover estimated tax with lowest breach risk
+tripwires:
+- set-aside below estimate
+check_back_days:
+- 90
+engine_model: tax_set_aside

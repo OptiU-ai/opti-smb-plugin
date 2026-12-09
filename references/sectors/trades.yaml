@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: contractor.py. Data only; no code.
+key: trades
+family: Trades & home services
+seeded_from: contractor.py
+drivers:
+- projects a year
+- average contract value
+- change orders a year
+- average change order
+kpis:
+- Contract revenue
+- Backlog
+- Job margin %
+- Change-order %
+- Days to invoice
+decision_presets:
+- D08
+- D05
+- D03
+seasonality_hint: spring-autumn build season, winter slowdown
+vocab:
+  customer: Project owner
+  sale: Job
+  direct_cost: Materials and job labour

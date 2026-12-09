@@ -1,0 +1,27 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D16
+name: Expansion
+tier: pro
+release: V1.2
+question_patterns:
+- open a second location
+- expand
+- new store
+required_inputs:
+- CashPosition
+- RevenueSeries
+- TrialBalanceLine[]
+optional_inputs:
+- financing quote
+options_template:
+- wait
+- open financed
+- open cash
+objective: maximise expected value within breach risk
+tripwires:
+- cash < floor
+- ramp below plan
+check_back_days:
+- 90
+- 180
+engine_model: expansion

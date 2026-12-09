@@ -1,0 +1,24 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: base.py (new). Data only; no code.
+key: auto_logistics
+family: Auto & logistics
+seeded_from: base.py (new)
+drivers:
+- jobs a week
+- average job value
+- fleet size
+- fuel cost per mile
+kpis:
+- Jobs
+- Average job value
+- Job cost %
+- Fuel % of revenue
+- Fleet utilisation %
+decision_presets:
+- D03
+- D02
+- D05
+seasonality_hint: winter and back-to-school service peaks
+vocab:
+  customer: Customer
+  sale: Job
+  direct_cost: Parts, fuel and job labour

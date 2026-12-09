@@ -1,0 +1,22 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D14
+name: Marketing mix
+tier: pro
+release: V1.2
+question_patterns:
+- where should I spend on marketing
+- marketing budget
+required_inputs:
+- ChannelSeries
+- CashPosition
+optional_inputs: []
+options_template:
+- current split
+- optimizer split
+objective: maximise expected return per dollar
+tripwires:
+- channel return below cost
+check_back_days:
+- 30
+- 60
+engine_model: marketing_mix

@@ -1,0 +1,29 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D03
+name: Big purchase
+tier: essentials
+release: V1.0
+question_patterns:
+- can I afford
+- should I buy
+- new van
+- new equipment
+required_inputs:
+- CashPosition
+- Payable[]
+- Receivable[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+- financing quote
+options_template:
+- buy now cash
+- buy now financed
+- wait
+objective: minimise breach risk at equal value
+tripwires:
+- cash < floor
+check_back_days:
+- 30
+- 90
+engine_model: big_purchase

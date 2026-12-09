@@ -1,0 +1,22 @@
+# Opti sector overlay. Seeded from nonprofits-fpa/backend/npo/sectors and npo/data/sme @94583ca: npo/sectors/nonprofit (reuse; full product at OptiPlan Nonprofits). Data only; no code.
+key: nonprofits
+family: Nonprofits
+seeded_from: npo/sectors/nonprofit (reuse; full product at OptiPlan Nonprofits)
+drivers:
+- grants a year
+- average gift
+- donors
+kpis:
+- Months of cash
+- Program ratio %
+- Restricted share %
+- Donor retention %
+decision_presets:
+- D01
+- D02
+- D12
+seasonality_hint: year-end giving peak in December
+vocab:
+  customer: Donor
+  sale: Gift
+  direct_cost: Program expense

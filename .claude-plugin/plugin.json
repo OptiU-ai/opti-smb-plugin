@@ -1,0 +1,16 @@
+{
+  "name": "opti-smb",
+  "version": "1.0.0",
+  "description": "Opti for Small Business: cash with odds and decisions you approve. Claude thinks. Opti decides.",
+  "author": {
+    "name": "OptiU",
+    "url": "https://smb.optiu.ai"
+  },
+  "homepage": "https://smb.optiu.ai",
+  "keywords": [
+    "small business",
+    "cash flow",
+    "decisions",
+    "Opti"
+  ]
+}

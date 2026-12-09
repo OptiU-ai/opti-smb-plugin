@@ -1,0 +1,29 @@
+# Opti decision library entry. Frames a decision; contains no math.
+id: D02
+name: Borrow or hold
+tier: essentials
+release: V1.0
+question_patterns:
+- should I borrow
+- line of credit
+- take a loan
+required_inputs:
+- CashPosition
+- Payable[]
+- Receivable[]
+- RevenueSeries
+optional_inputs:
+- PayrollSchedule
+- loan terms
+options_template:
+- hold
+- draw line of credit
+- term loan
+objective: minimise interest plus cash-floor breach risk
+tripwires:
+- cash < floor
+- interest > budget
+check_back_days:
+- 30
+- 90
+engine_model: borrow_hold
