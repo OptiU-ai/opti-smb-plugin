@@ -23,7 +23,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-The Vendor desk board: bill, due date, pay date, reason. Tripwires listed underneath. Use tables and numbers; keep prose to one line.
+The Bills board: bill, due date, pay date, reason. Tripwires listed underneath. Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 

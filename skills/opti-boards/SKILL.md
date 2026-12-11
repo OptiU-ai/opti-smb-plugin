@@ -1,6 +1,6 @@
 ---
 name: opti-boards
-description: "Shows an Opti board as an artifact. Use for \"show my board\", \"cash board\", \"vendor desk\", \"make a board for...\"."
+description: "Shows an Opti board: Opti's own board by default, the plugin's artifact copy only when the owner asks for it. Use for \"show my board\", \"cash board\", \"bills board\", \"vendor desk\", \"make a board for...\"."
 ---
 
 # opti-boards
@@ -9,10 +9,11 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Read the template from the plugin's `boards/` folder: two folders up from this skill's folder (`../../boards/<name>.html`), not inside it. Templates: home, cash13, vendors, invoices, sector, decisions, custom.
-2. Copy the template unchanged into your working folder first, as a step of its own, and wait for it: `cp ../../boards/<name>.html /home/claude/<name>.html`. The artifact tool cannot attach a file from the plugin folder; it can attach the copy. Never retype or edit the template. Then create the artifact from that copy, with the `mcp` capability for the Opti connector and the tools the template calls: `opti_boards`, `opti_adjust`, `opti_commit`. The board finds the connector itself and reads its data through `opti_boards`; the owner is asked once to allow Opti.
-3. Custom boards need Opti Pro; on PLAN_REQUIRED show the upgrade note.
-4. For a PDF of a board, call `opti_board_share` (action create, that board) and give the owner its `pdf_url`; never make a PDF yourself. It is a share link: say it expires in 7 days and anyone with the link can open it.
+1. Show Opti's own board: call `opti_boards` with the board (home, cash, vendors for Bills, invoices, sector, decisions, custom). claude.ai draws Opti's board from that call and it loads its own data, Approve and what-if included. This is the default: do not build an artifact and do not copy a template.
+2. Only when the owner asks for the plugin's board (an artifact copy in this chat), read the template from the plugin's `boards/` folder: two folders up from this skill's folder (`../../boards/<name>.html`), not inside it. Templates: home, cash13, vendors, invoices, sector, decisions, custom. claude.ai lets the copy below run only when the owner's own message asks for it; if it is blocked, say so in one line and show Opti's board (step 1) instead.
+3. Copy the template unchanged into your working folder first, as a step of its own, and wait for it: `cp ../../boards/<name>.html /home/claude/<name>.html`. The artifact tool cannot attach a file from the plugin folder; it can attach the copy. Never retype or edit the template. Then create the artifact from that copy, with the `mcp` capability for the Opti connector and the tools the template calls: `opti_boards`, `opti_adjust`, `opti_commit`. The board finds the connector itself and reads its data through `opti_boards`; the owner is asked once to allow Opti.
+4. Custom boards need Opti Pro; on PLAN_REQUIRED show the upgrade note.
+5. For a PDF of a board, call `opti_board_share` (action create, that board) and give the owner its `pdf_url`; never make a PDF yourself. It is a share link: say it expires in 7 days and anyone with the link can open it.
 
 ## Tools
 
@@ -21,7 +22,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-The board artifact. If artifacts are unavailable, give the web link app.smb.optiu.ai/b/<board>. Use tables and numbers; keep prose to one line.
+Opti's board from `opti_boards` (the plugin's artifact only when the owner asked for it). If no board shows, give the web link app.smb.optiu.ai/b/<board>. Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 
