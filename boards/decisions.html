@@ -149,11 +149,35 @@ async function load(){const st=await store();let p=null;
  catch(e){if(p){render({});p=null;}  // a saved copy may be another company's: never leave it up under an error
   $("status").textContent="Could not load: "+words(e);}
  return p;}
-let current=null;load().then(p=>{current=p;});
-function armApprove(btn,run){let armed=false;btn.addEventListener("click",async()=>{if(!armed){armed=true;btn.textContent="Confirm: I approve";return;}
- btn.disabled=true;try{await run();$("status").textContent="Approved and recorded in your decision ledger.";}catch(e){$("status").textContent="Not recorded: "+words(e);}});}
+let current=null;load().then(p=>{current=p;const f=$("wi-floor"),c=$("wi-cur"),v=floorOf(p);
+ if(c)c.textContent=CUR;if(f&&!f.value&&v!=null)f.value=String(Math.round(v/100));});
+// The answer shows on the button and right next to it (the status line sits at the top of a long board); a failed
+// approve puts the button back so the owner can try again.
+function armApprove(btn,run){const label=btn.textContent;let armed=false;
+ const say=t=>{$("status").textContent=t;const m=$("act-msg");if(m)m.textContent=t;};
+ btn.addEventListener("click",async()=>{if(!armed){armed=true;btn.textContent="Confirm: I approve";return;}
+  btn.disabled=true;try{await run();btn.textContent="Approved ✓";say("Approved and recorded in your decision ledger.");}
+  catch(e){armed=false;btn.disabled=false;btn.textContent=label;say("Not recorded: "+words(e));}});}
 const ap=$("approve");if(ap)armApprove(ap,()=>{const rid=runId(current);if(!rid)throw fail("no plan to approve");return call("opti_commit",{run_id:rid,option_id:optionId(current),approver:"owner"});});
-const wi=$("wi-go");if(wi)wi.addEventListener("click",async()=>{if(!runId(current)){$("status").textContent="Run a cash decision first.";return;}const ch={};ch[$("wi-key").value]=$("wi-val").value;
- try{const r=await call("opti_adjust",{run_id:runId(current),changes:ch});render(Object.assign({},current,r));}catch(e){$("status").textContent=words(e);}});
+/* What-if on the cash floor, as Opti's own decision card does it (apps/decision.html): the owner types an amount,
+   the board sends whole cents in constraints, and shows Opti's re-run as Option · Chance below floor · Lowest cash.
+   opti_adjust answers with a decision run, not a board, so it is shown on its own and the board stays as it was. */
+function floorOf(p){const t=((p&&p.tiles)||[]).find(x=>x&&x.id==="floor_cents");if(t&&t.value!=null)return t.value;
+ const s=((p&&p.series)||[])[0];return s&&s.floor_cents!=null?s.floor_cents:null;}
+function whatIfTable(r,cents){const host=$("wi-out");if(!host)return;host.replaceChildren();const cur=r&&r.currency;
+ host.append(el("h2","What if your cash floor were "+fmtCents(cents,cur)));
+ const T=el("table"),hr=el("tr");["Option","Chance below floor","Lowest cash"].forEach(h=>hr.append(el("th",h)));const th=el("thead");th.append(hr);
+ const bd=el("tbody");((r&&r.options)||[]).forEach(o=>{const tr=el("tr");
+  tr.append(el("td",(o.label||human(o.id))+(o.id===r.recommended?" · Opti's pick":"")),
+   el("td",o.p_below_floor!=null?Math.round(o.p_below_floor*1000)/10+"%":"—","n"),
+   el("td",o.metrics&&o.metrics.min_cash_cents!=null?fmtCents(o.metrics.min_cash_cents,cur):"—","n"));bd.append(tr);});
+ T.append(th,bd);const w=el("div",null,"scroll");w.append(T);host.append(w,el("p","Opti re-ran the decision on the same data. Nothing is approved.","muted"));}
+const wi=$("wi-go");if(wi)wi.addEventListener("click",async()=>{const say=t=>{$("status").textContent=t;const m=$("wi-msg");if(m)m.textContent=t;};
+ if(!runId(current)){say("Run a cash decision first.");return;}
+ const raw=String($("wi-floor").value||"").replace(/[^\d.]/g,""),v=Number(raw);
+ if(!raw||!isFinite(v)){say("Type a cash floor, for example 20000.");return;}
+ wi.disabled=true;say("Re-running…");const cents=Math.round(v*100);
+ try{whatIfTable(await call("opti_adjust",{run_id:runId(current),changes:{constraints:{cash_floor_cents:cents}}}),cents);say("");}
+ catch(e){say(words(e));}finally{wi.disabled=false;}});
 const cb=$("checkback");if(cb)cb.addEventListener("click",()=>{$("status").textContent="Ask Opti in chat: “how did it go?” to check back with your actuals.";});
 </script></body></html>
