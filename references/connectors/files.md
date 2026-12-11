@@ -1,11 +1,30 @@
 # Files: CSV / XLSX / PDF fallback -> Opti inputs
 
-Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dates: ISO `YYYY-MM-DD`. Hash customer names to `customer_ref` (sha256, first 16 hex). Drop bank/card numbers, tax IDs and any one person's pay before sending (run `scripts/validate_inputs.py`).
+Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dates: ISO `YYYY-MM-DD`. Hash vendor and customer names to `vendor_ref` / `customer_ref` (`V-` / `C-` + the first 12 hex of the sha256 of the name, lower-cased with single spaces) as the stable key, and send the readable name as `name` on the bill or invoice so the owner's boards show it (names stay in their Opti book, are shown only on their boards, and are never logged or used for anything else). Drop bank/card numbers, tax IDs and any one person's pay before sending.
 
 | Opti type (§7.2) | Source field | Opti field |
 |---|---|---|
-| any | run `python scripts/normalize_csv.py file.csv` | typed rows + header mapping report |
-| RevenueSeries | run `python scripts/weekly_series.py rows.json` | weekly series |
-| any | run `python scripts/validate_inputs.py payload.json` | PII check before sending |
+| any | opti-file-intake step 1 (map the columns) | typed rows + header mapping report |
+| RevenueSeries | opti-file-intake step 3 (weekly totals, weeks start Monday) | weekly series |
+| any | opti-file-intake step 4 (leave out bank numbers, tax IDs, one person's pay) | PII check before sending |
 
-`source` on every row = `files`.
+`source` = `files` only on the kinds whose `source` column below says required or optional (`cash_position`, each receivable, each payable, `daily_revenue`). The other kinds have no `source` field, and Opti refuses any field it does not know (`INVALID_INPUT`).
+
+## Opti input shapes
+
+The `inputs` object of `opti_forecast` / `opti_run`. Use these keys exactly (for example `payroll`, never `payroll_schedule`); any other key or field is refused. Send only the kinds that changed: Opti reuses the other kinds saved earlier and names them in the result `notes`.
+
+| Key | Shape | Required fields | Optional fields | `source` |
+|---|---|---|---|---|
+| `cash_position` | one object | `as_of`, `balance_cents`, `source` | `currency` | required |
+| `receivables` | list | `id`, `customer_ref`, `amount_cents`, `due_date`, `issued_date`, `source` | `currency`, `name` | required |
+| `payables` | list | `id`, `vendor_ref`, `amount_cents`, `due_date`, `terms`, `source` | `currency`, `name`, `late_fee_cents`, `discount_cents` | required |
+| `payroll` | one object | `frequency`, `next_date`, `amount_cents` | `currency` | none |
+| `revenue` | one object | `week_start`, `amount_cents` | `currency`, `channel` | none |
+| `products` | list | `product_ref`, `week_start`, `amount_cents` | `currency`, `channel`, `category`, `cost_cents` | none |
+| `skus` | list | `sku`, `week_start`, `amount_cents` | `currency`, `channel`, `units` | none |
+| `channels` | list | `channel`, `week_start`, `amount_cents` | `currency` | none |
+| `trial_balance` | list | `account`, `type`, `amount_cents`, `period` | `currency`, `scenario` | none |
+| `daily_revenue` | one object | `day`, `amount_cents` | `currency`, `source` | optional |
+
+Units: every `*_cents` field is integer cents (`123456` = $1,234.56), never dollars. Series fields are lists of the same length, one entry per week (`week_start`) or day (`day`), oldest first; `cost_cents` and `units` follow the same weeks. Dates are ISO `YYYY-MM-DD`; `week_start` is the first day of each week, so the weekly totals from opti-file-intake step 3 are a `revenue` object as is. `currency` is an ISO code like `USD` (default `USD`). `payroll.frequency` is one of `weekly`, `biweekly`, `semimonthly`, `monthly`; `payroll.amount_cents` is the total of one pay run, never one person's pay; `next_date` is the next pay date. `payables.terms` is text like `net30`. `trial_balance.type` is one of `asset`, `liability`, `equity`, `income`, `expense`; `scenario` is `actual` (default) or `plan`; `period` is like `2026-11`.
