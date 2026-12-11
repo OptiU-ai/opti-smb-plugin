@@ -10,7 +10,7 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 ## Steps
 
 1. Pick the template in boards/ (home, cash13, vendors, invoices, sector, decisions, custom).
-2. Create the artifact from the template file unchanged; it reads data itself through `opti_boards`.
+2. Create the artifact from the template file unchanged, with the `mcp` capability for the Opti connector and the tools the template calls: `opti_boards`, `opti_adjust`, `opti_commit`. The board finds the connector itself and reads its data through `opti_boards`; the owner is asked once to allow Opti.
 3. Custom boards need Growth or Pro; on PLAN_REQUIRED show the upgrade note.
 4. For a PDF of a board, call `opti_board_share` (action create, that board) and give the owner its `pdf_url`; never make a PDF yourself. It is a share link: say it expires in 7 days and anyone with the link can open it.
 
