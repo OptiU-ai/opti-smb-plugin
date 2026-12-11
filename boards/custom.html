@@ -34,8 +34,40 @@ function tileText(t){const v=t.value;if(v==null)return "—";switch(t.unit){case
  case "ratio":return Math.round(v*1000)/10+"%";case "pct":return Math.round(v*10)/10+"%";case "days":return v+" days";
  default:return typeof v==="number"?(Number.isInteger(v)?String(v):v.toFixed(1)):String(v);}}
 async function store(){try{const s=window.claude&&window.claude.use?await window.claude.use("storage"):null;return s||null;}catch(_){return null;}}
-async function mcp(){if(!(window.claude&&window.claude.use))throw new Error("Open this board inside Claude, or at app.smb.optiu.ai/b/"+BOARD);return window.claude.use("mcp");}
-async function call(tool,args){const m=await mcp();const r=await m.callTool(tool,args);if(r&&r.error)throw new Error(r.error.code+(r.error.upgrade_url?" · "+r.error.upgrade_url:""));return r&&r.structuredContent?r.structuredContent:r;}
+/* Opti through the artifact's "mcp" capability (claude.ai artifact runtime): use("mcp") gives the namespace or null;
+   callTool(server, tool, input) takes the connector's display name, which differs per account, so the board finds the
+   connector whose tools include opti_boards. Failures reject with a code; the owner sees plain words for each. */
+const WEB="app.smb.optiu.ai/b/"+BOARD;let SRV=null;
+const NEED_ACCESS="This board needs Opti access. Ask Claude to turn on Opti access for the board, or open "+WEB+".";
+const NOT_CONNECTED="Opti isn't connected to this board. Check claude.ai Settings → Connectors, or ask Claude to turn on Opti access for the board.";
+const REAUTH="Reconnect Opti in claude.ai Settings → Connectors, then refresh this board.";
+const OPTI_WORDS={PLAN_REQUIRED:"This needs a higher plan.",RUNS_EXHAUSTED:"This month's decision runs are used up.",TRIAL_ENDED:"Your Opti trial has ended.",AUTH_REQUIRED:REAUTH};
+function fail(msg,code){const e=new Error(msg);e.opti=true;e.code=code;return e;}
+function words(e){return e&&e.opti?e.message:"Something went wrong. Try again in a moment.";}
+// Opti's own error body {error:{code,message,upgrade_url}} rides a tool_error's result: structuredContent, else the text.
+function optiError(r){if(!r||typeof r!=="object")return null;let b=r.structuredContent||r.payload;
+ if(!b)try{b=JSON.parse(((r.content||[]).find(x=>x&&x.type==="text")||{}).text);}catch(_){}return b&&b.error&&b.error.code?b.error:null;}
+function why(e){const c=e&&e.code;
+ if(c==="tool_error"){const o=optiError(e.result);if(!o)return fail("Opti could not do that. Try again in a moment.",c);
+  return fail((OPTI_WORDS[o.code]||o.message||"Opti could not do that.")+(o.upgrade_url?" Upgrade: "+o.upgrade_url:""),o.code);}
+ if(c==="needs_reauth")return fail(REAUTH,c);
+ if(c==="server_not_connected"||c==="server_not_found"||c==="selection_required"){SRV=null;return fail(NOT_CONNECTED,c);}
+ if(c==="not_granted"||c==="not_in_manifest"||c==="capability_disabled"||c==="capability_removed")return fail(NEED_ACCESS,c);
+ if(c==="approval_required"||c==="consent_required")return fail("This board needs your OK to use Opti. Refresh it and allow Opti when Claude asks.",c);
+ if(c==="blocked_by_policy")return fail("Opti isn't available to this board. Ask Opti in chat instead.",c);
+ if(c==="held_export")return fail(e.message||NEED_ACCESS,c);
+ if(c==="server_unavailable"||c==="upstream_error"||c==="rate_limited")return fail("Opti didn't answer. Try again in a moment.",c);
+ return fail("Opti could not do that. Try again in a moment.",c);}
+async function mcp(){let m=null;try{m=window.claude&&window.claude.use?await window.claude.use("mcp"):null;}catch(_){}if(!m)throw fail(NEED_ACCESS,"not_granted");return m;}
+async function server(m){if(SRV)return SRV;let r;try{r=await m.listTools();}catch(e){throw why(e);}
+ const s=((r&&r.servers)||[]).find(x=>x&&(x.tools||[]).some(t=>t&&t.name==="opti_boards"));
+ if(!s)throw fail(NOT_CONNECTED,"server_not_connected");if(s.authStatus==="needs_reauth")throw fail(REAUTH,"needs_reauth");return SRV=s.server;}
+async function call(tool,args){const m=await mcp(),s=await server(m);let r;
+ for(let i=0;;i++){try{r=await m.callTool(s,tool,args);break;}
+  catch(e){if(i||!(e&&e.retryable)||tool!=="opti_boards")throw why(e);  // one retry, reads only
+   await new Promise(f=>setTimeout(f,Math.min(e.retryAfterMs||0,60000)+500+Math.random()*1000));}}
+ const b=r?(r.payload??r.structuredContent??r):r;  // an older runtime resolves a failure with isError
+ if(r&&r.isError||b&&b.error)throw why({code:"tool_error",result:{structuredContent:b}});return b;}
 function tiles(list){const t=$("tiles");t.replaceChildren();(list||[]).forEach(x=>{const d=el("div",null,"tile");d.append(el("div",x.label,"l"),el("div",tileText(x),"v"));t.append(d);});}
 const TITLES={runs:"Decision runs",next_check_back:"Next check-back",next_check_backs:"Check-backs due",top_alerts:"Alerts",drivers:"What drives cash",
  bill_inbox:"Bill inbox",duplicates:"Possible duplicate bills",price_creep:"Price creep",pay_plan:"Opti pay plan",aging:"Receivables aging",
@@ -45,27 +77,34 @@ function human(k){return String(k).replace(/_cents$/,"").replace(/_/g," ").repla
 // vendor and customer names from the board's names (a letter when none), "Bill 5110", short dates, "Net 30", "+5.1%".
 const COLS={vendor_ref:"Vendor",customer_ref:"Customer",bill_id:"Bill",id:"Bill",bill_ids:"Bills",amount_cents:"Amount",due_date:"Due",
  week_start:"Week of",late_fee_cents:"Late fee",discount_cents:"Early-pay discount",cost_cents:"Cost",latest_cents:"Latest bill",
- median_prior_cents:"Usual bill",change_pct:"Change",bucket:"Age",terms:"Terms",action:"Action",days_late:"Days late",invoices:"Invoices",label:"What",due:"Due"};
+ median_prior_cents:"Usual bill",change_pct:"Change",bucket:"Age",terms:"Terms",action:"Action",days_late:"Days late",invoices:"Invoices",label:"What",due:"Due",committed_at:"Approved",option_id:"Plan chosen"};
+// Internal ids stay off the board (apps/board.html HIDE); bucket and action codes read as the board app shows them.
+const HIDE=new Set(["decision_id","run_id","user_id"]);
+const BUCKETS={current:"Not yet due","1_30":"1–30 days late","31_60":"31–60 days late","61_90":"61–90 days late","90_plus":"Over 90 days late",over_90:"Over 90 days late"};
+const ACT={call:"Call this week",remind:"Send reminder",on_time:"On time"};
 let NAMES={};const ALIAS={},AKIND={vendor:0,customer:0};
 function alias(ref,kind){if(!ref)return "—";const nm=NAMES[kind]&&NAMES[kind][ref];if(nm)return String(nm);const k=kind+":"+ref;
  if(!ALIAS[k]){const n=AKIND[kind]++;ALIAS[k]=(kind==="vendor"?"Vendor ":"Customer ")+(n<26?String.fromCharCode(65+n):String(n+1));}return ALIAS[k];}
 function billName(id){return id?String(id).replace(/^BILL-/i,"Bill ").replace(/^INV-/i,"Invoice "):"—";}
 function short(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||""));if(!m)return String(s||"");
  return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});}
+// a timestamp (UTC from Opti) in the viewer's own time: "Dec 10, 9:20 PM"
+function when(s){const t=String(s).replace(/(\.\d{3})\d+/,"$1"),d=new Date(/(Z|[+-]\d\d:?\d\d)$/i.test(t)?t:t+"Z");
+ return isNaN(d)?short(s):d.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 function cell(k,v){if(v==null)return ["—",false];
  if(k==="vendor_ref")return [alias(v,"vendor"),false];if(k==="customer_ref")return [alias(v,"customer"),false];
  if(k==="bill_ids"&&Array.isArray(v))return [v.map(billName).join(" + "),false];if(k==="bill_id"||k==="id")return [billName(v),false];
  if(k==="change_pct"&&typeof v==="number")return [(v>0?"+":"")+v+"%",true];
- if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(Array.isArray(v))return [v.join(", "),false];
+ if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(k==="bucket")return [BUCKETS[v]||human(v),false];if(k==="action")return [ACT[v]||human(v),false];if(k==="option_id")return [human(v),false];if(Array.isArray(v))return [v.join(", "),false];
  if(typeof v==="object")return [JSON.stringify(v),false];
  if(/_cents$/.test(k)||k==="cents")return [fmtCents(v),true];
  if(/^p_|ratio|share/.test(k)&&typeof v==="number"&&v<=1)return [Math.round(v*1000)/10+"%",true];
- if(/_at$/.test(k)&&typeof v==="string")return [v.slice(0,16).replace("T"," "),false];
+ if(/_at$/.test(k)&&typeof v==="string")return [when(v),false];
  return [String(v),typeof v==="number"];}
 function tables(list){const host=$("tables");host.replaceChildren();(list||[]).forEach(tb=>{const rows=tb.rows||[];
  host.append(el("h2",tb.title||TITLES[tb.id]||human(tb.id||"")));
  if(!rows.length){host.append(el("p","Nothing here right now.","muted"));return;}
- const cols=[];rows.forEach(r=>Object.keys(r||{}).forEach(k=>{if(!cols.includes(k))cols.push(k);}));
+ const cols=[];rows.forEach(r=>Object.keys(r||{}).forEach(k=>{if(!cols.includes(k)&&!HIDE.has(k))cols.push(k);}));
  const wrap=el("div",null,"scroll");const T=el("table");const hr=el("tr");cols.forEach(c=>hr.append(el("th",COLS[c]||human(c))));const th=el("thead");th.append(hr);
  const bd=el("tbody");rows.slice(0,200).forEach(r=>{const tr=el("tr");cols.forEach(c=>{const [txt,num]=cell(c,r[c]);tr.append(el("td",txt,num?"n":null));});bd.append(tr);});
  T.append(th,bd);wrap.append(T);host.append(wrap);if(rows.length>200)host.append(el("p","Showing 200 of "+rows.length+" rows.","muted"));});}
@@ -99,13 +138,13 @@ async function load(){const st=await store();let p=null;
  try{p=await call("opti_boards",{board:BOARD});render(p);$("status").textContent="";
   if(st&&p&&p.company_key)try{await st.set(SNAP+"/"+p.company_key,JSON.stringify(p));await st.set(LAST,p.company_key);}catch(_){}}
  catch(e){if(p){render({});p=null;}  // a saved copy may be another company's: never leave it up under an error
-  $("status").textContent="Could not load: "+e.message;}
+  $("status").textContent="Could not load: "+words(e);}
  return p;}
 let current=null;load().then(p=>{current=p;});
 function armApprove(btn,run){let armed=false;btn.addEventListener("click",async()=>{if(!armed){armed=true;btn.textContent="Confirm: I approve";return;}
- btn.disabled=true;try{await run();$("status").textContent="Approved and recorded in your decision ledger.";}catch(e){$("status").textContent="Not recorded: "+e.message;}});}
-const ap=$("approve");if(ap)armApprove(ap,()=>{const rid=runId(current);if(!rid)throw new Error("no plan to approve");return call("opti_commit",{run_id:rid,option_id:optionId(current),approver:"owner"});});
+ btn.disabled=true;try{await run();$("status").textContent="Approved and recorded in your decision ledger.";}catch(e){$("status").textContent="Not recorded: "+words(e);}});}
+const ap=$("approve");if(ap)armApprove(ap,()=>{const rid=runId(current);if(!rid)throw fail("no plan to approve");return call("opti_commit",{run_id:rid,option_id:optionId(current),approver:"owner"});});
 const wi=$("wi-go");if(wi)wi.addEventListener("click",async()=>{if(!runId(current)){$("status").textContent="Run a cash decision first.";return;}const ch={};ch[$("wi-key").value]=$("wi-val").value;
- try{const r=await call("opti_adjust",{run_id:runId(current),changes:ch});render(Object.assign({},current,r));}catch(e){$("status").textContent=e.message;}});
+ try{const r=await call("opti_adjust",{run_id:runId(current),changes:ch});render(Object.assign({},current,r));}catch(e){$("status").textContent=words(e);}});
 const cb=$("checkback");if(cb)cb.addEventListener("click",()=>{$("status").textContent="Ask Opti in chat: “how did it go?” to check back with your actuals.";});
 </script></body></html>
