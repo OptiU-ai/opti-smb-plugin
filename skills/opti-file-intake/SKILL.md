@@ -5,7 +5,7 @@ description: "Reads a CSV, XLSX or PDF export the owner drops in and turns it in
 
 # opti-file-intake
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
@@ -32,4 +32,4 @@ A table of what was read (type, rows, date range) and a list of what is still mi
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).

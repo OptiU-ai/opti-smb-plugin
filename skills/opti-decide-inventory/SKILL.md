@@ -5,7 +5,7 @@ description: "Plans reorders and stock levels. Use for \"what should I reorder\"
 
 # opti-decide-inventory
 
-Claude thinks. Opti decides. Minimum plan: **Pro**.
+Claude thinks. Opti decides. Minimum plan: **Opti Pro**.
 
 ## Steps
 
@@ -32,4 +32,4 @@ Reorder plan table: SKU, order qty, order week, cash tied up. Use tables and num
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one).

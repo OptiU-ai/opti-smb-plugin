@@ -5,12 +5,12 @@ description: "Ranks who to chase, terms and early-pay discounts. Use for \"who o
 
 # opti-decide-invoices
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
 1. Read Receivable[] (customer refs hashed) from the books connector.
-2. Call `opti_frame` (D08) then `opti_run` (D08). Essentials gets scored options; Growth adds the collections optimizer.
+2. Call `opti_frame` (D08) then `opti_run` (D08). Opti and Opti Pro add the collections optimizer (an older Essentials account gets scored options only).
 3. Commit the chase list only after approval.
 
 ## Tools
@@ -32,4 +32,4 @@ The Invoice desk board: ranked call list, amount, days late, expected cash by we
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).

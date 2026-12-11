@@ -5,7 +5,7 @@ description: "Splits a marketing budget across channels. Use for \"where should 
 
 # opti-decide-marketing
 
-Claude thinks. Opti decides. Minimum plan: **Pro**.
+Claude thinks. Opti decides. Minimum plan: **Opti Pro**.
 
 ## Steps
 
@@ -32,4 +32,4 @@ Budget split table with expected return per channel. Use tables and numbers; kee
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one).

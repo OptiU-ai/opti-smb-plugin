@@ -5,7 +5,7 @@ description: "Routes any money or business decision question to the right Opti s
 
 # opti-router
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
@@ -30,4 +30,4 @@ One line saying which Opti desk will handle the question, then hand over. Use ta
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).

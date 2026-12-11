@@ -5,7 +5,7 @@ description: "Gives the one-screen weekly brief. Use on Monday, or when the owne
 
 # opti-weekly-brief
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
@@ -31,4 +31,4 @@ One screen: cash today, 13-week low point (P10/P50/P90), runs left, decisions du
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).

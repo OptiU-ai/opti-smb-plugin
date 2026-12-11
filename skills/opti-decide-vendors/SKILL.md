@@ -5,12 +5,12 @@ description: "Plans bills: which to pay when, duplicates, vendor price creep. Us
 
 # opti-decide-vendors
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
 1. Read Payable[] and vendor history from the books connector.
-2. Call `opti_frame` (D05) then `opti_run` (D05). On Essentials the options are scored by the forecaster; Growth adds the pay-timing optimizer.
+2. Call `opti_frame` (D05) then `opti_run` (D05). On Opti and Opti Pro the pay-timing optimizer builds the plan (an older Essentials account gets options scored by the forecaster only).
 3. Show duplicates and price-creep tripwires the run returns.
 4. Commit only after the owner approves.
 
@@ -33,4 +33,4 @@ The Vendor desk board: bill, due date, pay date, reason. Tripwires listed undern
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).

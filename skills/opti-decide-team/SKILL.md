@@ -5,7 +5,7 @@ description: "Plans hiring, hours and overtime from totals. Use for \"should I h
 
 # opti-decide-team
 
-Claude thinks. Opti decides. Minimum plan: **Growth**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
@@ -33,4 +33,4 @@ Hiring/hours plan table: option, monthly cost, odds below floor. Use tables and 
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Growth plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
