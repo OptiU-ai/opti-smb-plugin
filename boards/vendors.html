@@ -68,7 +68,9 @@ async function call(tool,args){const m=await mcp(),s=await server(m);let r;
    await new Promise(f=>setTimeout(f,Math.min(e.retryAfterMs||0,60000)+500+Math.random()*1000));}}
  const b=r?(r.payload??r.structuredContent??r):r;  // an older runtime resolves a failure with isError
  if(r&&r.isError||b&&b.error)throw why({code:"tool_error",result:{structuredContent:b}});return b;}
-function tiles(list){const t=$("tiles");t.replaceChildren();(list||[]).forEach(x=>{const d=el("div",null,"tile");d.append(el("div",x.label,"l"),el("div",tileText(x),"v"));t.append(d);});}
+let UNLIMITED=false;
+function tiles(list){const t=$("tiles");t.replaceChildren();(list||[]).forEach(x=>{const d=el("div",null,"tile");
+ d.append(el("div",x.label,"l"),el("div",x.id==="runs_left"&&x.value==null&&UNLIMITED?"Unlimited":tileText(x),"v"));t.append(d);});}
 const TITLES={runs:"Decision runs",next_check_back:"Next check-back",next_check_backs:"Check-backs due",top_alerts:"Alerts",drivers:"What drives cash",
  bill_inbox:"Bill inbox",duplicates:"Possible duplicate bills",price_creep:"Price creep",pay_plan:"Opti pay plan",aging:"Receivables aging",
  call_list:"Who to call first",ledger:"Decision ledger"};
@@ -77,9 +79,14 @@ function human(k){return String(k).replace(/_cents$/,"").replace(/_/g," ").repla
 // vendor and customer names from the board's names (a letter when none), "Bill 5110", short dates, "Net 30", "+5.1%".
 const COLS={vendor_ref:"Vendor",customer_ref:"Customer",bill_id:"Bill",id:"Bill",bill_ids:"Bills",amount_cents:"Amount",due_date:"Due",
  week_start:"Week of",late_fee_cents:"Late fee",discount_cents:"Early-pay discount",cost_cents:"Cost",latest_cents:"Latest bill",
- median_prior_cents:"Usual bill",change_pct:"Change",bucket:"Age",terms:"Terms",action:"Action",days_late:"Days late",invoices:"Invoices",label:"What",due:"Due",committed_at:"Approved",option_id:"Plan chosen"};
+ median_prior_cents:"Usual bill",change_pct:"Change",bucket:"Age",terms:"Terms",action:"Action",days_late:"Days late",invoices:"Invoices",label:"What",due:"Due",committed_at:"Approved",option_id:"Plan chosen",
+ title:"Alert",severity:"Level",driver:"Driver",cents:"Amount",runs_left:"Runs left"};
 // Internal ids stay off the board (apps/board.html HIDE); bucket and action codes read as the board app shows them.
-const HIDE=new Set(["decision_id","run_id","user_id"]);
+const HIDE=new Set(["decision_id","run_id","user_id","unlimited"]);
+const HIDE_IN={top_alerts:new Set(["id"])};
+// alert levels and the forecast's cash drivers (smb/engine/forecast.py) in the owner's words
+const LEVEL={critical:"Critical",warn:"Warning",info:"Info"};
+const DRIVERS={revenue_receipts:"Sales received",receivables_collected:"Invoices collected",bills_paid:"Bills paid",payroll:"Payroll"};
 const BUCKETS={current:"Not yet due","1_30":"1–30 days late","31_60":"31–60 days late","61_90":"61–90 days late","90_plus":"Over 90 days late",over_90:"Over 90 days late"};
 const ACT={call:"Call this week",remind:"Send reminder",on_time:"On time"};
 let NAMES={};const ALIAS={},AKIND={vendor:0,customer:0};
@@ -95,16 +102,18 @@ function cell(k,v){if(v==null)return ["—",false];
  if(k==="vendor_ref")return [alias(v,"vendor"),false];if(k==="customer_ref")return [alias(v,"customer"),false];
  if(k==="bill_ids"&&Array.isArray(v))return [v.map(billName).join(" + "),false];if(k==="bill_id"||k==="id")return [billName(v),false];
  if(k==="change_pct"&&typeof v==="number")return [(v>0?"+":"")+v+"%",true];
- if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(k==="bucket")return [BUCKETS[v]||human(v),false];if(k==="action")return [ACT[v]||human(v),false];if(k==="option_id")return [human(v),false];if(Array.isArray(v))return [v.join(", "),false];
+ if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(k==="bucket")return [BUCKETS[v]||human(v),false];if(k==="action")return [ACT[v]||human(v),false];if(k==="option_id")return [human(v),false];if(k==="severity")return [LEVEL[v]||human(v),false];if(k==="driver")return [DRIVERS[v]||human(v),false];if(Array.isArray(v))return [v.join(", "),false];
  if(typeof v==="object")return [JSON.stringify(v),false];
  if(/_cents$/.test(k)||k==="cents")return [fmtCents(v),true];
  if(/^p_|ratio|share/.test(k)&&typeof v==="number"&&v<=1)return [Math.round(v*1000)/10+"%",true];
  if(/_at$/.test(k)&&typeof v==="string")return [when(v),false];
  return [String(v),typeof v==="number"];}
-function tables(list){const host=$("tables");host.replaceChildren();(list||[]).forEach(tb=>{const rows=tb.rows||[];
+function tables(list){const host=$("tables");host.replaceChildren();(list||[]).forEach(tb=>{let rows=tb.rows||[];
+ if(tb.id==="runs")rows=rows.map(r=>Object.assign({},r,{runs_left:r&&r.unlimited?"Unlimited":r&&r.runs_left}));const hide=HIDE_IN[tb.id];
  host.append(el("h2",tb.title||TITLES[tb.id]||human(tb.id||"")));
  if(!rows.length){host.append(el("p","Nothing here right now.","muted"));return;}
- const cols=[];rows.forEach(r=>Object.keys(r||{}).forEach(k=>{if(!cols.includes(k)&&!HIDE.has(k))cols.push(k);}));
+ const cols=[];rows.forEach(r=>Object.keys(r||{}).forEach(k=>{if(!cols.includes(k)&&!HIDE.has(k)&&!(hide&&hide.has(k)))cols.push(k);}));
+ if(cols.includes("driver"))cols.unshift(...cols.splice(cols.indexOf("driver"),1));
  const wrap=el("div",null,"scroll");const T=el("table");const hr=el("tr");cols.forEach(c=>hr.append(el("th",COLS[c]||human(c))));const th=el("thead");th.append(hr);
  const bd=el("tbody");rows.slice(0,200).forEach(r=>{const tr=el("tr");cols.forEach(c=>{const [txt,num]=cell(c,r[c]);tr.append(el("td",txt,num?"n":null));});bd.append(tr);});
  T.append(th,bd);wrap.append(T);host.append(wrap);if(rows.length>200)host.append(el("p","Showing 200 of "+rows.length+" rows.","muted"));});}
@@ -120,7 +129,7 @@ function fan(f){const host=$("fan");host.replaceChildren();if(!f||!f.p50||!f.p50
  s.append(svg("path",{d:"M"+f.p50.map((v,i)=>x(i)+","+y(v)).join("L"),fill:"none",stroke:"var(--p50)","stroke-width":2.5}));
  if(f.floor!=null){s.append(svg("line",{x1:L,x2:W-R,y1:y(f.floor),y2:y(f.floor),stroke:"var(--bad)","stroke-dasharray":"5 4"}));const ft=svg("text",{x:W-R,y:y(f.floor)-4,"text-anchor":"end","font-size":11,fill:"var(--bad)"});ft.textContent="floor";s.append(ft);}
  [hi,lo].forEach(v=>{const t=svg("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":10,fill:"var(--mut)"});t.textContent=fmtCents(v,f.currency);s.append(t);});
- (f.weeks||[]).forEach((w,i)=>{if(i%3)return;const t=svg("text",{x:x(i),y:H-8,"text-anchor":"middle","font-size":10,fill:"var(--mut)"});t.textContent=String(w).slice(5);s.append(t);});
+ (f.weeks||[]).forEach((w,i)=>{if(i%3)return;const t=svg("text",{x:x(i),y:H-8,"text-anchor":"middle","font-size":10,fill:"var(--mut)"});t.textContent=short(w);s.append(t);});
  host.append(el("h2","Cash, next 13 weeks (P10–P90 band, P50 line)"),s);}
 function alerts(list){const host=$("tables");const a=(list||[]).filter(x=>x&&x.type==="alert");if(!a.length)return;
  const box=el("div",null,"alerts");a.forEach(x=>box.append(el("p",(x.severity==="warn"?"⚠ ":"")+(x.title||x.id),"alert")));host.prepend(box);}
@@ -128,7 +137,7 @@ function planTable(p){return p?(p.tables||[]).find(x=>x&&x.run_id):null;}
 function runId(p){if(!p)return null;if(p.run_id)return p.run_id;const t=planTable(p);if(t)return t.run_id;const a=(p.actions||[]).find(x=>x&&x.run_id);return a?a.run_id:null;}
 // the option the plan table shows; an older Opti sends no option_id
 function optionId(p){const t=planTable(p);return (t&&t.option_id)||(p&&p.recommended)||"opti_plan";}
-function render(p){NAMES=p.names||{};const c=(p.tiles||[]).find(t=>t.currency);CUR=p.currency||(c&&c.currency)||CUR;tiles(p.tiles);fan(p.fan||toFan(p.series));tables(p.tables);alerts(p.actions);
+function render(p){NAMES=p.names||{};UNLIMITED=((p.tables||[]).find(t=>t&&t.id==="runs")||{rows:[]}).rows.some(r=>r&&r.unlimited);const c=(p.tiles||[]).find(t=>t.currency);CUR=p.currency||(c&&c.currency)||CUR;tiles(p.tiles);fan(p.fan||toFan(p.series));tables(p.tables);alerts(p.actions);
  $("asof").textContent=p.as_of?"· as of "+short(String(p.as_of).slice(0,10))+" · engine "+(p.engine_version||""):"";if(p.disclosure)$("disclosure").firstChild.textContent=p.disclosure+" ";}
 // The saved copy is filed under the board's opaque company_key (never a name), so a second company never sees the
 // first one's board. A board without company_key (an older Opti) is shown but not saved.
