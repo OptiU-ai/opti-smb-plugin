@@ -5,14 +5,14 @@ description: "Checks how a past decision turned out. Use when a check-back date 
 
 # opti-check-back
 
-Claude thinks. Opti decides. Minimum plan: **Essentials**.
+Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
 1. Call `opti_ledger` with filter `{"status": "due"}` (decisions with a check-back due today or earlier).
 2. Read the actuals named by the decision from connectors.
 3. Call `opti_check` with decision_id and actuals in integer cents (`cash_cents`, `revenue_cents`, `collected_cents`; $1,234.56 = 123456). If the result has a `note`, show it.
-4. On Growth or Pro call `opti_score`.
+4. Call `opti_score` (Opti and Opti Pro; an older Essentials account gets PLAN_REQUIRED).
 
 ## Tools
 
@@ -32,4 +32,4 @@ Outcome vs expectation table (expected band `band_cents` P10/P50/P90 at `week_st
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Essentials plan: https://smb.optiu.ai/?src=claude&plan=essentials#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
