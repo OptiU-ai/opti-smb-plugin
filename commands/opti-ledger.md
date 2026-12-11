@@ -2,6 +2,6 @@
 description: Decisions board
 ---
 
-Use the opti-boards skill with the plugin's `boards/decisions.html` (data from `opti_ledger`).
+Show Opti's Decisions board (opti-boards: `opti_boards` with board `decisions`); for the full list use `opti_ledger`.
 
 Figures come only from Opti tool results. Nothing is committed without the owner's approval.

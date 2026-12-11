@@ -22,7 +22,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-The Invoice desk board: ranked call list, amount, days late, expected cash by week. Use tables and numbers; keep prose to one line.
+The Invoices board: ranked call list, amount, days late, expected cash by week. Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 
