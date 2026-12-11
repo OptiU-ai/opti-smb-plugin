@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Steps
 
-1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only) and RevenueSeries from connectors (references/connectors/) or files.
+1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only) and RevenueSeries from connectors (field maps in the plugin's `references/connectors/` folder, `../../references/connectors/` from this skill's folder) or files.
 2. Call `opti_forecast`. It is free and does not use a run.
 3. On MISSING_INPUT ask for the named input; on STALE_INPUT ask for a fresh balance.
 
