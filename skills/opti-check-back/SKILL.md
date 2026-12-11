@@ -9,9 +9,9 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Steps
 
-1. Call `opti_ledger` with status due.
+1. Call `opti_ledger` with filter `{"status": "due"}` (decisions with a check-back due today or earlier).
 2. Read the actuals named by the decision from connectors.
-3. Call `opti_check` with decision_id and actuals.
+3. Call `opti_check` with decision_id and actuals in integer cents (`cash_cents`, `revenue_cents`, `collected_cents`; $1,234.56 = 123456). If the result has a `note`, show it.
 4. On Growth or Pro call `opti_score`.
 
 ## Tools
@@ -22,7 +22,7 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Presentation
 
-Outcome vs expectation table (expected band, actual, in band yes/no) and the score change. Use tables and numbers; keep prose to one line.
+Outcome vs expectation table (expected band `band_cents` P10/P50/P90 at `week_start`, `actual_cents`, in band yes/no) and the score change (`score_delta`; none on the first check). Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 

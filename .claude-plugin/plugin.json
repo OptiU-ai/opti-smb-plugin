@@ -1,6 +1,6 @@
 {
   "name": "opti-smb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Opti for Small Business: cash with odds and decisions you approve. Claude thinks. Opti decides.",
   "author": {
     "name": "OptiU",
@@ -12,5 +12,9 @@
     "cash flow",
     "decisions",
     "Opti"
-  ]
+  ],
+  "license": "LicenseRef-Proprietary",
+  "icon": "assets/icon.png",
+  "privacyPolicy": "https://smb.optiu.ai/privacy",
+  "repository": "https://github.com/OptiU-ai/opti-smb-plugin"
 }

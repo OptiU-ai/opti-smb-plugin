@@ -9,16 +9,19 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Steps
 
-1. Call `opti_status` to see plan and any existing profile.
-2. Ask only for what is missing: business name, sector family (see references/sectors/), currency, cash floor (lowest balance the owner is comfortable with), week start day, people count.
+1. Call `opti_status` to see plan and the saved profile (`sector`, `currency`, `cash_floor_cents`, `fiscal_week_start`, `people_count`).
+2. Ask only for fields that are empty (null) in `opti_status`: business name, sector family (`sector`, see references/sectors/), `currency`, `cash_floor_cents` (lowest balance the owner is comfortable with), `fiscal_week_start` (week start day), `people_count`. For a field that is already saved, show the saved value as the default to keep ("Cash floor: $25,000, keep it?") instead of asking again. Never say a figure was worked out before a saved value unless a tool result says so.
 3. Check which connectors are available (QuickBooks, Xero, Stripe, Square, Shopify, Gusto, Opti Connect, files).
 4. Call `opti_profile` with the answers and the sector pack key. Essentials and Growth get one sector pack; Pro gets all.
-5. Offer the Home board (opti-boards).
+5. Once cash, bills and sales are in, offer a first decision so the ledger and Decision Score start on day one: "Want Opti to check which bills can wait? It uses one run." Only on the owner's yes, call `opti_run` with `D05` (When to pay which bills; or the decision the owner names), show Opti's pick, and call `opti_commit` only after the owner approves it. Then say when the first check-back is.
+6. Offer the Home board (opti-boards).
 
 ## Tools
 
 - `opti_status`
 - `opti_profile`
+- `opti_run` (first decision, only on the owner's yes)
+- `opti_commit` (only after the owner approves)
 
 ## Presentation
 

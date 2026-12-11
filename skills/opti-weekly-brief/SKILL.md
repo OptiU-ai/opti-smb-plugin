@@ -9,10 +9,11 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Steps
 
-1. Call `opti_status`, `opti_forecast`, `opti_ledger` (open + due), `opti_kpis` (this week).
+1. Call `opti_brief` (floor odds vs last week, tripwires hit, check-backs due, the open recommendation), then `opti_status` and `opti_kpis` (this week) if the owner wants more. The brief also shows on the Home board.
 
 ## Tools
 
+- `opti_brief`
 - `opti_status`
 - `opti_forecast`
 - `opti_ledger`
@@ -20,7 +21,7 @@ Claude thinks. Opti decides. Minimum plan: **Essentials**.
 
 ## Presentation
 
-One screen: cash today, 13-week low point (P10/P50/P90), runs left, decisions due, top 3 alerts, sector KPI tiles. Tables, no paragraphs. Use tables and numbers; keep prose to one line.
+One screen: cash today, 13-week low point (P10/P50/P90), runs left, decisions due, top 3 alerts, sector KPI tiles. Tables, no paragraphs. Use tables and numbers; keep prose to one line. For a PDF, follow opti-boards: the Home board's `pdf_url` from `opti_board_share`, never a PDF you make yourself.
 
 ## Shared rules (every Opti skill)
 

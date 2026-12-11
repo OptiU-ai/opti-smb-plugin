@@ -41,7 +41,22 @@ const TITLES={runs:"Decision runs",next_check_back:"Next check-back",next_check_
  bill_inbox:"Bill inbox",duplicates:"Possible duplicate bills",price_creep:"Price creep",pay_plan:"Opti pay plan",aging:"Receivables aging",
  call_list:"Who to call first",ledger:"Decision ledger"};
 function human(k){return String(k).replace(/_cents$/,"").replace(/_/g," ").replace(/^./,c=>c.toUpperCase());}
-function cell(k,v){if(v==null)return ["—",false];if(Array.isArray(v))return [v.join(", "),false];
+// The owner's own words, as the board app shows them (apps/core.js alias / billName / short, apps/board.html COLS):
+// vendor and customer names from the board's names (a letter when none), "Bill 5110", short dates, "Net 30", "+5.1%".
+const COLS={vendor_ref:"Vendor",customer_ref:"Customer",bill_id:"Bill",id:"Bill",bill_ids:"Bills",amount_cents:"Amount",due_date:"Due",
+ week_start:"Week of",late_fee_cents:"Late fee",discount_cents:"Early-pay discount",cost_cents:"Cost",latest_cents:"Latest bill",
+ median_prior_cents:"Usual bill",change_pct:"Change",bucket:"Age",terms:"Terms",action:"Action",days_late:"Days late",invoices:"Invoices",label:"What",due:"Due"};
+let NAMES={};const ALIAS={},AKIND={vendor:0,customer:0};
+function alias(ref,kind){if(!ref)return "—";const nm=NAMES[kind]&&NAMES[kind][ref];if(nm)return String(nm);const k=kind+":"+ref;
+ if(!ALIAS[k]){const n=AKIND[kind]++;ALIAS[k]=(kind==="vendor"?"Vendor ":"Customer ")+(n<26?String.fromCharCode(65+n):String(n+1));}return ALIAS[k];}
+function billName(id){return id?String(id).replace(/^BILL-/i,"Bill ").replace(/^INV-/i,"Invoice "):"—";}
+function short(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||""));if(!m)return String(s||"");
+ return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});}
+function cell(k,v){if(v==null)return ["—",false];
+ if(k==="vendor_ref")return [alias(v,"vendor"),false];if(k==="customer_ref")return [alias(v,"customer"),false];
+ if(k==="bill_ids"&&Array.isArray(v))return [v.map(billName).join(" + "),false];if(k==="bill_id"||k==="id")return [billName(v),false];
+ if(k==="change_pct"&&typeof v==="number")return [(v>0?"+":"")+v+"%",true];
+ if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(Array.isArray(v))return [v.join(", "),false];
  if(typeof v==="object")return [JSON.stringify(v),false];
  if(/_cents$/.test(k)||k==="cents")return [fmtCents(v),true];
  if(/^p_|ratio|share/.test(k)&&typeof v==="number"&&v<=1)return [Math.round(v*1000)/10+"%",true];
@@ -51,7 +66,7 @@ function tables(list){const host=$("tables");host.replaceChildren();(list||[]).f
  host.append(el("h2",tb.title||TITLES[tb.id]||human(tb.id||"")));
  if(!rows.length){host.append(el("p","Nothing here right now.","muted"));return;}
  const cols=[];rows.forEach(r=>Object.keys(r||{}).forEach(k=>{if(!cols.includes(k))cols.push(k);}));
- const wrap=el("div",null,"scroll");const T=el("table");const hr=el("tr");cols.forEach(c=>hr.append(el("th",human(c))));const th=el("thead");th.append(hr);
+ const wrap=el("div",null,"scroll");const T=el("table");const hr=el("tr");cols.forEach(c=>hr.append(el("th",COLS[c]||human(c))));const th=el("thead");th.append(hr);
  const bd=el("tbody");rows.slice(0,200).forEach(r=>{const tr=el("tr");cols.forEach(c=>{const [txt,num]=cell(c,r[c]);tr.append(el("td",txt,num?"n":null));});bd.append(tr);});
  T.append(th,bd);wrap.append(T);host.append(wrap);if(rows.length>200)host.append(el("p","Showing 200 of "+rows.length+" rows.","muted"));});}
 function svg(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,String(attrs[k]));return e;}
@@ -70,18 +85,26 @@ function fan(f){const host=$("fan");host.replaceChildren();if(!f||!f.p50||!f.p50
  host.append(el("h2","Cash, next 13 weeks (P10–P90 band, P50 line)"),s);}
 function alerts(list){const host=$("tables");const a=(list||[]).filter(x=>x&&x.type==="alert");if(!a.length)return;
  const box=el("div",null,"alerts");a.forEach(x=>box.append(el("p",(x.severity==="warn"?"⚠ ":"")+(x.title||x.id),"alert")));host.prepend(box);}
-function runId(p){if(!p)return null;if(p.run_id)return p.run_id;const a=(p.actions||[]).find(x=>x&&x.run_id);return a?a.run_id:null;}
-function render(p){const c=(p.tiles||[]).find(t=>t.currency);if(c)CUR=c.currency;tiles(p.tiles);fan(p.fan||toFan(p.series));tables(p.tables);alerts(p.actions);
- $("asof").textContent=p.as_of?"· as of "+String(p.as_of).slice(0,10)+" · engine "+(p.engine_version||""):"";if(p.disclosure)$("disclosure").firstChild.textContent=p.disclosure+" ";}
+function planTable(p){return p?(p.tables||[]).find(x=>x&&x.run_id):null;}
+function runId(p){if(!p)return null;if(p.run_id)return p.run_id;const t=planTable(p);if(t)return t.run_id;const a=(p.actions||[]).find(x=>x&&x.run_id);return a?a.run_id:null;}
+// the option the plan table shows; an older Opti sends no option_id
+function optionId(p){const t=planTable(p);return (t&&t.option_id)||(p&&p.recommended)||"opti_plan";}
+function render(p){NAMES=p.names||{};const c=(p.tiles||[]).find(t=>t.currency);CUR=p.currency||(c&&c.currency)||CUR;tiles(p.tiles);fan(p.fan||toFan(p.series));tables(p.tables);alerts(p.actions);
+ $("asof").textContent=p.as_of?"· as of "+short(String(p.as_of).slice(0,10))+" · engine "+(p.engine_version||""):"";if(p.disclosure)$("disclosure").firstChild.textContent=p.disclosure+" ";}
+// The saved copy is filed under the board's opaque company_key (never a name), so a second company never sees the
+// first one's board. A board without company_key (an older Opti) is shown but not saved.
+const LAST="opti/snapshot/company";
 async function load(){const st=await store();let p=null;
- try{if(st){const c=await st.get(SNAP);if(c){p=typeof c==="string"?JSON.parse(c):c;render(p);$("status").textContent="Showing last snapshot, refreshing…";}}}catch(_){}
- try{p=await call("opti_boards",{board:BOARD});render(p);$("status").textContent="";if(st)try{await st.set(SNAP,JSON.stringify(p));}catch(_){}}
- catch(e){$("status").textContent=(p?"Could not refresh: ":"Could not load: ")+e.message;}
+ try{if(st){const k=await st.get(LAST);const c=k?await st.get(SNAP+"/"+k):null;if(c){p=typeof c==="string"?JSON.parse(c):c;render(p);$("status").textContent="Showing last snapshot, refreshing…";}}}catch(_){}
+ try{p=await call("opti_boards",{board:BOARD});render(p);$("status").textContent="";
+  if(st&&p&&p.company_key)try{await st.set(SNAP+"/"+p.company_key,JSON.stringify(p));await st.set(LAST,p.company_key);}catch(_){}}
+ catch(e){if(p){render({});p=null;}  // a saved copy may be another company's: never leave it up under an error
+  $("status").textContent="Could not load: "+e.message;}
  return p;}
 let current=null;load().then(p=>{current=p;});
 function armApprove(btn,run){let armed=false;btn.addEventListener("click",async()=>{if(!armed){armed=true;btn.textContent="Confirm: I approve";return;}
  btn.disabled=true;try{await run();$("status").textContent="Approved and recorded in your decision ledger.";}catch(e){$("status").textContent="Not recorded: "+e.message;}});}
-const ap=$("approve");if(ap)armApprove(ap,()=>{const rid=runId(current);if(!rid)throw new Error("no plan to approve");return call("opti_commit",{run_id:rid,option_id:current.recommended||"opti_plan",approver:"owner"});});
+const ap=$("approve");if(ap)armApprove(ap,()=>{const rid=runId(current);if(!rid)throw new Error("no plan to approve");return call("opti_commit",{run_id:rid,option_id:optionId(current),approver:"owner"});});
 const wi=$("wi-go");if(wi)wi.addEventListener("click",async()=>{if(!runId(current)){$("status").textContent="Run a cash decision first.";return;}const ch={};ch[$("wi-key").value]=$("wi-val").value;
  try{const r=await call("opti_adjust",{run_id:runId(current),changes:ch});render(Object.assign({},current,r));}catch(e){$("status").textContent=e.message;}});
 const cb=$("checkback");if(cb)cb.addEventListener("click",()=>{$("status").textContent="Ask Opti in chat: “how did it go?” to check back with your actuals.";});
