@@ -21,7 +21,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-One screen: cash today, 13-week low point (P10/P50/P90), runs left, decisions due, top 3 alerts, sector KPI tiles. Tables, no paragraphs. Use tables and numbers; keep prose to one line. For a PDF, follow opti-boards: the Home board's `pdf_url` from `opti_board_share`, never a PDF you make yourself.
+One screen: cash today, 13-week low point (P10/P50/P90), runs left, decisions due, top 3 alerts (Opti Pro; leave the row out when the brief has none), sector KPI tiles. Tables, no paragraphs. Use tables and numbers; keep prose to one line. For a PDF, follow opti-boards: the Home board's `pdf_url` from `opti_board_share`, never a PDF you make yourself.
 
 ## Shared rules (every Opti skill)
 
