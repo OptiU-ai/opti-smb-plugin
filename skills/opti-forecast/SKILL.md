@@ -9,13 +9,16 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only) and RevenueSeries from connectors (field maps in the plugin's `references/connectors/` folder, `../../references/connectors/` from this skill's folder) or files.
+1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only), RevenueSeries and `operating_costs` (weekly spending that is not a bill or payroll: rent, card purchases, supplies) from connectors (field maps in the plugin's `references/connectors/` folder, `../../references/connectors/` from this skill's folder) or files.
 2. Call `opti_forecast`. It is free and does not use a run.
 3. On MISSING_INPUT ask for the named input; on STALE_INPUT ask for a fresh balance.
+4. For a what-if on the forecast (a price change, staff hours, a one-off purchase) call `opti_scenario`. For "what would it take" or "how much could sales drop" (a target for the odds below the floor, or for cash in a given week, moved by one lever: sales, a cost cut, price, or delaying one bill) call `opti_goal_seek`. Both are free, use the data already sent and store nothing; if no forecast was sent yet, do steps 1 and 2 first.
 
 ## Tools
 
 - `opti_forecast`
+- `opti_scenario`
+- `opti_goal_seek`
 
 ## Presentation
 

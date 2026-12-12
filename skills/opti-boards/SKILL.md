@@ -14,11 +14,15 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 3. Copy the template unchanged into your working folder first, as a step of its own, and wait for it: `cp ../../boards/<name>.html /home/claude/<name>.html`. The artifact tool cannot attach a file from the plugin folder; it can attach the copy. Never retype or edit the template. Then create the artifact from that copy, with the `mcp` capability for the Opti connector and the tools the template calls: `opti_boards`, `opti_adjust`, `opti_commit`. The board finds the connector itself and reads its data through `opti_boards`; the owner is asked once to allow Opti.
 4. Custom boards need Opti Pro; on PLAN_REQUIRED show the upgrade note.
 5. For a PDF of a board, call `opti_board_share` (action create, that board) and give the owner its `pdf_url`; never make a PDF yourself. It is a share link: say it expires in 7 days and anyone with the link can open it.
+6. When the owner asks to add something to a board ("add sales by product to my home board") or to take a card off: call `opti_board_catalog` and pick the kind and params that fit the ask, then `opti_board_pin` with that kind, the params and the owner's own words as the question (no vendor or customer names in it). To remove a pinned card call `opti_board_unpin` with its pin id. Then show the board again with `opti_boards`.
 
 ## Tools
 
 - `opti_boards`
 - `opti_board_share`
+- `opti_board_catalog`
+- `opti_board_pin`
+- `opti_board_unpin`
 
 ## Presentation
 
