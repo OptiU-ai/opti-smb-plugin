@@ -16,6 +16,7 @@ kpis:
 decision_presets:
 - D05
 - D01
+- D10
 - D11
 seasonality_hint: weekend and holiday peaks; summer patio seasons
 vocab:

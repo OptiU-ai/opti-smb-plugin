@@ -1,23 +1,35 @@
 # Opti decision library entry. Frames a decision; contains no math.
+# Light reorder (D10 basic) is on the Opti plan (owner rule A-SMB-1, 2026-12-12); stock levels (D13) stay Opti Pro.
 id: D10
 name: Reorder
-tier: pro
-release: V1.2
+tier: growth
+release: V1.1
 question_patterns:
 - what should I reorder
 - order more stock
+- what to reorder
+- reorder
+- restock
+- out of stock
+- low on stock
 required_inputs:
-- SkuSeries
+- SkuSeries (weekly units, on_hand_units, unit_cost_cents; one row per sku)
 - CashPosition
+- RevenueSeries (weekly sales)
 optional_inputs:
-- lead times
+- lead_time_weeks (0 to 52) or lead_time_days (1 week when not sent)
+- item_changes on opti_run (one item's lead_time_weeks, on_hand_units, unit_cost_cents or min_order_units; the history stays)
+- min_order_units (1 or more; an order rounds up to a multiple of it)
+- constraints.cover_weeks (1 to 52, default 6)
+- constraints.safety_weeks (0 to 26, default 2: an item is low when its stock lasts fewer weeks than its lead time plus this)
+- constraints.spend_cap_cents
 options_template:
-- reorder to par
-- optimizer plan
-- skip
-objective: minimise stockout plus cash tied up
+- Order nothing
+- Reorder this week
+- Reorder everything that's low
+objective: keep the shelves stocked for the weeks that matter, within the cash above the floor
 tripwires:
-- stockout risk > 10%
+- cash below floor
 check_back_days:
 - 14
 - 30

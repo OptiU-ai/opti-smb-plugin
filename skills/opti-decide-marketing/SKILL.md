@@ -9,9 +9,10 @@ Claude thinks. Opti decides. Minimum plan: **Opti Pro**.
 
 ## Steps
 
-1. Read ChannelSeries.
-2. Call `opti_frame` (D14 marketing mix or D15 channel cut) then `opti_run`.
-3. Commit after approval.
+1. Call `opti_frame` (D14 marketing mix or D15 channel cut) first. If it answers `available: false`, Opti cannot run this decision yet: tell the owner so in one line, with the release its `note` names, and stop. Do not ask for channel data and do not call `opti_run`.
+2. Read ChannelSeries.
+3. Call `opti_run`.
+4. Commit after approval. If the `opti_commit` reply has `replaces`, tell the owner in one line which older plan it replaced (that plan no longer counts and has nothing left to check).
 
 ## Tools
 
@@ -32,4 +33,4 @@ Budget split table with expected return per channel. Use tables and numbers; kee
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti Pro plan: https://smb.optiu.ai/?src=claude&plan=pro#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.

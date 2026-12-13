@@ -9,15 +9,17 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Call `opti_explain` with the run_id from the conversation (or the latest run in `opti_ledger`).
+1. Call `opti_explain` with the run_id from the conversation. In a new chat, call `opti_boards` (board `home`) and use the `run_id` on its `recommendation` card: that is the pick the owner is looking at, approved or not. `opti_ledger` lists approved decisions only, so use its newest run only when Home has no pick, or when the owner asks about a decision they approved.
 
 ## Tools
 
 - `opti_explain`
+- `opti_boards`
+- `opti_ledger`
 
 ## Presentation
 
-Table of drivers, constraints that bind, and what would change the answer, each with its figure from the evidence pack. Use tables and numbers; keep prose to one line.
+Table of drivers, constraints that bind, and what would change the answer, each with its figure from the evidence pack. Name a fact by its `label` when it has one, never by its `text` (that one can carry an option id or a date code). Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 
@@ -27,4 +29,4 @@ Table of drivers, constraints that bind, and what would change the answer, each 
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.
