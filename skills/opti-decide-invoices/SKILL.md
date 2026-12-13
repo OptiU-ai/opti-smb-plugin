@@ -1,6 +1,6 @@
 ---
 name: opti-decide-invoices
-description: "Ranks who to chase, terms and early-pay discounts. Use for \"who owes me\", \"which invoices to chase\", \"should I offer a discount for early payment\"."
+description: "Ranks which unpaid invoices to chase first. Use for \"who owes me\", \"which invoices to chase\", \"who should I chase\"."
 ---
 
 # opti-decide-invoices
@@ -10,8 +10,10 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 ## Steps
 
 1. Read Receivable[] (customer refs hashed) from the books connector.
-2. Call `opti_frame` (D08) then `opti_run` (D08). Opti and Opti Pro add the collections optimizer (an older Essentials account gets scored options only).
-3. Commit the chase list only after approval.
+2. Call `opti_frame` (D08) then `opti_run` (D08). Opti and Opti Pro add the collections optimizer (an older Essentials account gets scored options only). Opti does not score payment terms or a discount for paying early yet: if the owner asks about either, say so in one line and offer the chase list.
+3. Commit the chase list only after approval. If the `opti_commit` reply has `replaces`, tell the owner in one line which older plan it replaced (that plan no longer counts and has nothing left to check).
+
+When the owner states a setting (a credit line and its rate, a purchase price, a cost to cut, team hours, a hire cost, how many invoices they can chase), send it in `constraints` under the exact name and unit in the plugin's `references/settings.md` file (`../../references/settings.md` from this skill's folder). Opti ignores a name it does not know and uses its own default, so never guess one.
 
 ## Tools
 
@@ -22,7 +24,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-The Invoices board: ranked call list, amount, days late, expected cash by week. Use tables and numbers; keep prose to one line.
+The Invoices board: ranked call list, amount, days late, expected cash by week. Use tables and numbers; keep prose to one line. The call list holds only invoices past their due date: when the run says no invoice is late yet, say that in one line and never suggest calling a customer whose invoice is not due.
 
 ## Shared rules (every Opti skill)
 
@@ -32,4 +34,4 @@ The Invoices board: ranked call list, amount, days late, expected cash by week. 
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.

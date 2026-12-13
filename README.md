@@ -8,7 +8,7 @@ read-only connector for open-API systems such as Clover and Shopmonkey.
 | Folder | Holds |
 |---|---|
 | `.claude-plugin/plugin.json`, `.mcp.json` | Manifest and the two MCP servers |
-| `skills/` | 16 skills (router, setup, file intake, forecast, decision desks, check-back, brief, explain, boards, guardrails) |
+| `skills/` | 17 skills (router, setup, file intake, snap a bill, forecast, decision desks, check-back, brief, explain, boards, guardrails) |
 | `commands/` | `/opti`, `/opti-cash`, `/opti-vendors`, `/opti-invoices`, `/opti-decide`, `/opti-ledger`, `/opti-brief`, `/opti-billing` |
 | `references/library/` | Decision library D00–D16 (framing only) |
 | `references/connectors/` | Field maps from connectors to Opti input types |
@@ -31,17 +31,4 @@ receives those credentials. Privacy policy: https://smb.optiu.ai/privacy
 
 Plans: https://smb.optiu.ai/#start · Billing: https://smb.optiu.ai/#billing
 
-
-## Install
-
-In Claude Code:
-
-```
-/plugin install opti-smb --marketplace OptiU-ai/opti-smb-plugin
-```
-
-In Claude (claude.ai, Desktop): open **Plugins** in the left sidebar → **Add** → **Add marketplace** → `OptiU-ai/opti-smb-plugin`, then install **opti-smb**. Then type `/opti`.
-
-Already installed? Get the new version: in Claude Code `/plugin marketplace update optiu`, then `/reload-plugins`; in Claude, open the marketplace under Plugins and choose **Check for updates** (or turn on **Sync automatically**).
-
-You need an Opti plan (7 days free): https://smb.optiu.ai
+Tests: `python -m pytest tests` (needs pytest and PyYAML).

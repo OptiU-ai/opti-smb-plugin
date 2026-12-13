@@ -10,10 +10,12 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 ## Steps
 
 1. Call `opti_frame` with the question (D01 cash floor, D02 borrow/hold, D03 big purchase, D00 otherwise).
-2. Collect every item in `missing[]` from connectors or the owner.
+2. Collect every item in `missing[]` from connectors or the owner. When the owner has none (no open invoices, no open bills), send that kind as an empty list `[]`.
 3. Call `opti_run` (uses 1 run). For "what if" changes use `opti_adjust` (free within 24 h).
 4. Call `opti_explain` on the run.
-5. Ask the owner to approve one option; only then call `opti_commit` with approver = the owner.
+5. Ask the owner to approve one option; only then call `opti_commit` with approver = the owner. If the `opti_commit` reply has `replaces`, tell the owner in one line which older plan it replaced (that plan no longer counts and has nothing left to check).
+
+When the owner states a setting (a credit line and its rate, a purchase price, a cost to cut, team hours, a hire cost, how many invoices they can chase), send it in `constraints` under the exact name and unit in the plugin's `references/settings.md` file (`../../references/settings.md` from this skill's folder). Opti ignores a name it does not know and uses its own default, so never guess one.
 
 ## Tools
 
@@ -35,4 +37,4 @@ A ranked table: option, odds below floor, expected cost, recommended mark. Then 
 
 ## Upgrade note
 
-If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one).
+If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.

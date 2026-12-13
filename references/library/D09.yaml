@@ -1,4 +1,6 @@
 # Opti decision library entry. Frames a decision; contains no math.
+# In step with the engine's D09 (smb/engine/library.py, model staffing) since 2026-12-13: this file named a model
+# "hire" and options (hire next quarter, contractor) the engine never runs.
 id: D09
 name: Hire
 tier: growth
@@ -11,16 +13,21 @@ required_inputs:
 - PayrollSchedule
 - RevenueSeries
 optional_inputs:
-- Payable[]
+- constraints.current_weekly_hours (team total; 35 times the profile's people count when not sent)
+- constraints.gross_margin (a share; the business's own from its books, else the sector's figure)
+- constraints.unmet_demand_pct (a share of sales turned away today; 0 when not sent)
+- constraints.hire_hours (weekly hours of the hire; 35 when not sent)
+- constraints.hire_cost_cents (one-time cost of hiring, not the pay; 300000 when not sent)
 options_template:
-- hire now
-- hire next quarter
-- contractor
-objective: maximise capacity within breach risk limit
+- No hire
+- Hire now
+- Opti hire week
+objective: most margin from covered demand, net of labour cost
 tripwires:
-- cash < floor
-- revenue below plan 2 weeks
+- labour above the sector's share of revenue for 2 weeks
+- cash below floor
 check_back_days:
 - 30
+- 60
 - 90
-engine_model: hire
+engine_model: staffing
