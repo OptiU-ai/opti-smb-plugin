@@ -4,10 +4,25 @@ name: Big purchase
 tier: essentials
 release: V1.0
 question_patterns:
-- can I afford
 - should I buy
 - new van
 - new equipment
+- pay cash for a
+- replace my * oven
+- replace our * oven
+- replace the * oven
+- replace my * van
+- replace our * van
+- replace the * van
+- replace my * truck
+- replace our * truck
+- replace the * truck
+- replace my * machine
+- replace our * machine
+- replace the * machine
+- replace my * equipment
+- replace our * equipment
+- replace the * equipment
 required_inputs:
 - CashPosition
 - Payable[]

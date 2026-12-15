@@ -5,6 +5,7 @@ tier: essentials
 release: V1.0
 question_patterns:
 - should I borrow
+- another loan
 - line of credit
 - take a loan
 required_inputs:

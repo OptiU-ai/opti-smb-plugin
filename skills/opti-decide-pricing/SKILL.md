@@ -10,10 +10,12 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 ## Steps
 
 1. Read ProductRevenue from Stripe, Square or Shopify.
-2. Call `opti_frame` (D06 price change or D07 discount) then `opti_run`.
+2. Call `opti_frame` with the `decision_id` (D06 price change or D07 discount) then `opti_run`.
 3. Commit after approval.
 
 When the owner states a setting (a credit line and its rate, a purchase price, a cost to cut, team hours, a hire cost, how many invoices they can chase), send it in `constraints` under the exact name and unit in the plugin's `references/settings.md` file (`../../references/settings.md` from this skill's folder). Opti ignores a name it does not know and uses its own default, so never guess one.
+
+When the owner names a percent ("raise prices 8%", "25% off"), send it as `price_change_pct` in `constraints`: without it Opti tests 5% up or 10% off, not their number.
 
 ## Tools
 
@@ -35,3 +37,5 @@ Price options table with volume risk and odds. Use tables and numbers; keep pros
 ## Upgrade note
 
 If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.
+
+Never show this note or a link when Opti sends no `upgrade_url` to someone who is an accountant on any company (see opti-guardrails rule 9): say the error's own `message` in plain words instead.

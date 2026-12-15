@@ -7,7 +7,18 @@ tier: growth
 release: V1.1
 question_patterns:
 - should I hire
+- part timer
 - can I afford another person
+- another * technician
+- another * barista
+- another * stylist
+- another * hygienist
+- another * cook
+- another * driver
+- another * cashier
+- another * server
+- another * receptionist
+- another * employee
 required_inputs:
 - CashPosition
 - PayrollSchedule
@@ -17,6 +28,7 @@ optional_inputs:
 - constraints.gross_margin (a share; the business's own from its books, else the sector's figure)
 - constraints.unmet_demand_pct (a share of sales turned away today; 0 when not sent)
 - constraints.hire_hours (weekly hours of the hire; 35 when not sent)
+- constraints.hire_wage_cents_per_hour or constraints.hire_monthly_cents (the hire's pay; the team's average when not sent, needed with nobody on payroll)
 - constraints.hire_cost_cents (one-time cost of hiring, not the pay; 300000 when not sent)
 options_template:
 - No hire

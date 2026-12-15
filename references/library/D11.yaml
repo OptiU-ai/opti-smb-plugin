@@ -5,6 +5,7 @@ tier: growth
 release: V1.1
 question_patterns:
 - cut hours
+- cut * hours
 - overtime
 - staff schedule
 required_inputs:

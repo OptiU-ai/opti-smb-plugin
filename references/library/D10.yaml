@@ -6,7 +6,9 @@ tier: growth
 release: V1.1
 question_patterns:
 - what should I reorder
-- order more stock
+- order more
+- should I order
+- how much * should I order
 - what to reorder
 - reorder
 - restock

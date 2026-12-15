@@ -9,15 +9,16 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only), RevenueSeries and `operating_costs` (weekly spending that is not a bill or payroll: rent, card purchases, supplies) from connectors (field maps in the plugin's `references/connectors/` folder, `../../references/connectors/` from this skill's folder) or files.
+1. Gather CashPosition, Receivable[], Payable[], PayrollSchedule (total only), RevenueSeries and `operating_costs` (weekly spending that is not a bill or payroll: rent, card purchases, supplies) and `bill_payments` (weekly money already paid on bills, so bills that have not arrived yet are counted) from connectors (field maps in the plugin's `references/connectors/` folder, `../../references/connectors/` from this skill's folder) or files.
 2. Call `opti_forecast`. It is free and does not use a run.
 3. On MISSING_INPUT ask for the named input. On STALE_INPUT do not stop at the refusal: show the saved Cash board first (`opti_boards` with board `cash`: it shows the saved figures with their date), say the date, then offer to update it by asking for today's bank balance. A balance the owner types goes in as `inputs.cash_position` with `balance_cents` and `as_of` (the day they gave); leave `source` out and Opti records it as manual.
-4. For a what-if on the forecast (sales up or down, hiring one person at a monthly cost, paying one supplier earlier or later by whole weeks with its `supplier_ref`, a price change, staff hours, a one-off purchase) call `opti_scenario`; the Home board's what-if sliders call the same tool, and each answer carries a run id and a data version to quote. For "what would it take" or "how much could sales drop" (a target for the odds below the floor, or for cash in a given week, moved by one lever: sales, a cost cut, price, or delaying one bill) call `opti_goal_seek`. Both are free, use the data already sent and store nothing; if no forecast was sent yet, do steps 1 and 2 first.
+4. For a what-if on the forecast (sales up or down, hiring one person at a monthly cost, paying one supplier earlier or later by whole weeks with its `supplier_ref`, a price change, staff hours, a one-off purchase) call `opti_scenario`; the Home board's what-if sliders call the same tool. When the owner asks to keep a what-if, call `opti_scenario_keep` with the same sliders (and a name if they give one): it saves the what-if as a kept scenario and changes nothing in the plan. For "what would it take" or "how much could sales drop" (a target for the odds below the floor, or for cash in a given week, moved by one lever: sales, a cost cut, price, or delaying one bill) call `opti_goal_seek`. Both are free, use the data already sent and store nothing; if no forecast was sent yet, do steps 1 and 2 first.
 
 ## Tools
 
 - `opti_forecast`
 - `opti_scenario`
+- `opti_scenario_keep`
 - `opti_goal_seek`
 - `opti_boards`
 
@@ -34,3 +35,5 @@ The Cash 13 weeks board (or a table): week, bad case, likely and good case balan
 ## Upgrade note
 
 If a tool returns PLAN_REQUIRED or RUNS_EXHAUSTED, say one sentence: "This needs the Opti plan: https://smb.optiu.ai/?src=claude&plan=growth#start" (use the `upgrade_url` from the error if it has one). If the error's `message` names another plan or another reason (Opti Pro, a payment that did not go through, a trial that ended), say that message with its `upgrade_url` instead.
+
+Never show this note or a link when Opti sends no `upgrade_url` to someone who is an accountant on any company (see opti-guardrails rule 9): say the error's own `message` in plain words instead.

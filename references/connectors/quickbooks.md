@@ -21,18 +21,21 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | Receivable | Invoice.Balance | amount_cents |
 | Receivable | Invoice.DueDate | due_date |
 | Receivable | Invoice.TxnDate | issued_date |
+| Receivable (contractors only) | The part of the invoice the client holds back until the work is accepted: an invoice line named Retainage (or Holdback), else the owner's retainage custom field. QuickBooks has no standard retainage field, so when neither exists ask the owner for the amount and never guess it. It is part of `amount_cents`, never extra | retainage_cents |
+| Receivable (contractors only) | The date the client releases that retainage, from the contract or the owner (never the invoice due date). Sent with `retainage_cents`; Opti refuses one without the other, and keeps the held amount out of the cash plan until this date | retainage_release_date |
 | Payable | AP aging detail row: `<vendor_ref>-<Num>` (else the bill's Id). Never blank, and never the Num alone: two vendors can both send bill 1001, and Opti refuses a repeated id | id |
 | Payable | AP aging detail row: Vendor (hashed) | vendor_ref |
 | Payable | AP aging detail row: Vendor | name |
 | Payable | AP aging detail row: Open Balance | amount_cents |
 | Payable | AP aging detail row: Due Date | due_date |
 | Payable | AP aging detail row: Terms, or the bill's terms (leave it out when there are none; needs Opti with optional terms) | terms |
+| `bill_payments` (RevenueSeries shape) | Bill Payment transactions (TotalAmt by TxnDate), or the bank's bill payment lines, added up per week, at least the last 8 full weeks. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
 | `trial_balance` line | ProfitAndLoss by month (summarize_column_by=Month): the row's account name. For a row under Cost of Goods Sold, send `Cost of goods: <account name>` (Opti reads cost of goods from the name) | account |
 | `trial_balance` line | `income` for a row under Income or Other Income; `expense` for a row under Cost of Goods Sold, Expenses or Other Expenses. Only these two words, never the source's own account type | type |
 | `trial_balance` line | The amount as the report shows it: income and expenses are both positive (a row the report shows negative stays negative). Never Debit - Credit, which turns income negative | amount_cents |
 | `trial_balance` line | The column's month as `YYYY-MM` | period |
 | RevenueSeries | ProfitAndLoss Income by week (summarize_column_by=Week) | week_start[], amount_cents[] |
-| `operating_costs` (RevenueSeries shape) | Bank and card money out by week, without bill payments and pay runs. Else cash basis ProfitAndLoss Expenses + Cost of Goods Sold by week (summarize_column_by=Week), minus payroll accounts (wages, payroll taxes), accounts paid through bills, depreciation and amortization | week_start[], amount_cents[] |
+| `operating_costs` (RevenueSeries shape) | Bank and card money out by week, without bill payments and pay runs, and without sales tax payments (the sales are sent before tax). Else cash basis ProfitAndLoss Expenses + Cost of Goods Sold by week (summarize_column_by=Week), minus payroll accounts (wages, payroll taxes), accounts paid through bills, depreciation and amortization | week_start[], amount_cents[] |
 
 `source` on every row = `quickbooks`.
 
