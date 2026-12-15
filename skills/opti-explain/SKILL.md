@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Call `opti_explain` with the run_id from the conversation. In a new chat, call `opti_boards` (board `home`) and use the `run_id` on its `recommendation` card: that is the pick the owner is looking at, approved or not. `opti_ledger` lists approved decisions only, so use its newest run only when Home has no pick, or when the owner asks about a decision they approved.
+1. A figure on a board or in an answer ("explain the total sales step by step", "where does this number come from"): call `opti_explain` with `board` (home, cash, sector ...) and `figure` (its label or id, for example `total sales`), and show every step of the trace it returns as short tables: what it is, the equation with the origin of each term (Ledger, Rule, Setting, Model, Input or Calculated), the rules applied, the run order, the sources and the tie check, the history; end with `Run <run_id>` and the data version. If `figure` is not found, the error lists the figures on that board: pick the nearest, or call `opti_boards` and read its cards (Total sales is on the "Sales in three parts" card). Never write your own derivation or do your own arithmetic. For a decision ("why this pick?"): call `opti_explain` with the run_id from the conversation. In a new chat, call `opti_boards` (board `home`) and use the `run_id` on its `recommendation` card: that is the pick the owner is looking at, approved or not. `opti_ledger` lists approved decisions only, so use its newest run only when Home has no pick, or when the owner asks about a decision they approved.
 
 ## Tools
 
@@ -19,7 +19,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-Table of drivers, constraints that bind, and what would change the answer, each with its figure from the evidence pack. Name a fact by its `label` when it has one, never by its `text` (that one can carry an option id or a date code). Use tables and numbers; keep prose to one line.
+For a board figure, the six trace steps as tables and the `Run <run_id>` line. For a decision, a table of drivers, constraints that bind, and what would change the answer, each with its figure from the evidence pack. Name a fact by its `label` when it has one, never by its `text` (that one can carry an option id or a date code). Use tables and numbers; keep prose to one line.
 
 ## Shared rules (every Opti skill)
 
