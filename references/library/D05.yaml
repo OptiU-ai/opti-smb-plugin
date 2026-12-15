@@ -6,6 +6,8 @@ release: V1.0
 question_patterns:
 - which bills should I pay
 - can I delay
+- discount from my supplier
+- discount from my vendor
 - pay plan
 - vendor raised
 required_inputs:

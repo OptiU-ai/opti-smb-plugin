@@ -6,6 +6,8 @@ release: V1.1
 question_patterns:
 - which subscriptions to cancel
 - software costs
+- where can I save money
+- expenses can I trim
 required_inputs:
 - Payable[]
 - CashPosition

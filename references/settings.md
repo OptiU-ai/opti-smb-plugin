@@ -10,6 +10,7 @@ Money is integer cents (`2000000` = $20,000). A share is a number from 0 to 1 (`
 |---|---|---|---|---|
 | `cash_floor_cents` | every decision | integer cents | the floor saved in the profile | The lowest cash balance the owner is comfortable with, for this run only. |
 | `p_below_floor_target` | every decision | share, 0 to 0.5 | 0.10 | The chance of going under the floor the owner accepts. Opti recommends the cheapest option at or under it. |
+| `expected_change_cents_by_week` | every decision | list of up to 13 integer cents | none | What will happen whatever the owner chooses: the rent goes up, a barber leaves, a contract ends. What it adds to cash each week, the first one this week, money out negative. Rent up $1,200 a month from the eleventh week: ten zeros, then `-120000`. Someone leaving: the sales they take with them out, their pay back in. Opti counts it under every option and says what it does to the odds. Never send it as an option. |
 | `credit_line_cents` | D00, D01, D02, D03 | integer cents | 0 (no line) | The size of the credit line the owner can draw on. D02 needs it. |
 | `apr` | D00, D01, D02, D03 | share, 0 to 1 | 0.12 | The yearly interest rate on that line. |
 | `max_defer_weeks` | D00, D01, D05 | whole weeks | 4 | How many weeks past its due date a bill may be paid. |
@@ -22,14 +23,17 @@ Money is integer cents (`2000000` = $20,000). A share is a number from 0 to 1 (`
 | `cover_weeks` | D10 | whole weeks, 1 to 52 | 6 | How many weeks of sales the stock should cover after the delivery. |
 | `safety_weeks` | D10 | whole weeks, 0 to 26 | 2 | An item is low (and ordered) only while its stock lasts fewer weeks than its lead time plus this. |
 | `spend_cap_cents` | D10 | integer cents | the cash above the floor | The most the owner will spend on this order; it can only lower the cap Opti works out. |
-| `cost_ratio` | D06, D07 | share, 0 to 1 | 1 minus the sector's gross margin | Cost of goods as a share of sales. A product's own `cost_cents` wins when sent. |
+| `cost_ratio` | D06, D07 | share, 0 to 1 | the books' latest month, else 1 minus the sector's gross margin | Cost of goods as a share of sales. A product's own `cost_cents` wins when sent. |
 | `elasticity` | D06, D07 | number, -10 to 0 | the sector's figure | How volume moves with price: `-1.2` means volume falls 1.2% for each 1% price rise. |
+| `price_change_pct` | D06, D07 | percent, 1 to 60 either way | none: Opti tests 5% up, or 10% off | The change the owner named: `8` for "raise prices 8%", `-5` for "lower prices 5%", `25` for "25% off". Opti tests it next to its own plan. |
 | `discount_weeks` | D07 | whole weeks, 1 to 13 | 4 | How long the discount runs. |
 | `current_weekly_hours` | D09, D11 | whole hours, team total | 35 times the profile's people count | Hours the whole team works in a week, never one person's. Needed when the profile has no people count. |
-| `gross_margin` | D09, D11 | share, 0 to 1 | the sector's figure | Gross margin on sales. Send the business's own when its books have one: the `gross_margin_pct` tile of `opti_kpis` as a share (48.1 is `0.481`). When the tile is below zero, leave it out: Opti refuses a share below 0 and uses the sector's figure, so tell the owner. |
+| `gross_margin` | D09, D11 | share, 0 to 1 | the books' latest month, else the sector's figure | Gross margin on sales: 48.1% is `0.481`. Opti reads the books itself, the same figure as the `gross_margin_pct` tile of `opti_kpis`, so send one only when the owner names another. A month that lost money on the goods is not used: the sector's figure is, so tell the owner. |
 | `unmet_demand_pct` | D09, D11 | share, 0 to 1 | 0 | Sales the business turns away today, as a share of sales: `0.30` means 30% more demand than it serves. |
-| `hire_hours` | D09 | whole hours a week, 1 or more | 35 | Weekly hours of the new hire. |
-| `hire_cost_cents` | D09 | integer cents | 300000 | The one-time cost of hiring (ads, training, equipment), paid once in the first week. Not the hire's pay: Opti pays a hire the team's average hourly pay (weekly payroll divided by `current_weekly_hours`) for `hire_hours` a week, and has no setting for any other pay. |
+| `hire_hours` | D09 | whole hours a week, 1 or more | 35 | Weekly hours of the new hire; for more than one, the hours of all of them together. |
+| `hire_wage_cents_per_hour` | D09 | integer cents an hour | the team's average hourly pay | What the new person is paid an hour: `1800` is $18. This or `hire_monthly_cents`, not both; one is needed when nobody is on payroll yet. |
+| `hire_monthly_cents` | D09 | integer cents a month | the team's average hourly pay | What the new person costs a month: `400000` is $4,000. |
+| `hire_cost_cents` | D09 | integer cents | 300000 | The one-time cost of hiring (ads, training, equipment), paid once in the week the hire starts. Not the hire's pay: that is `hire_wage_cents_per_hour` or `hire_monthly_cents`. |
 
 ## One item's facts are not settings
 
@@ -43,6 +47,20 @@ An item's lead time, stock count, unit cost and minimum order are item data, not
 | `min_order_units` | whole units, 1 or more | The supplier's smallest order; an order rounds up to a multiple of it. |
 
 An item that matches nothing, or a name two items share, is refused with the list of item names. A later item sync wins for the fields it sends; a lead time, minimum order or unit cost it leaves out keeps the saved value, a stock count does not.
+
+## The owner's own option
+
+When the owner names their own plan ("what if I buy the $5,000 van in three weeks"), send it in `options` of `opti_run`. Each option has:
+
+| Field | Unit | What it is |
+|---|---|---|
+| `id`, `label` | short text | A key, and the option in the owner's words. |
+| `cash_delta_cents_by_week` | list of up to 13 integer cents | What it adds to cash each week, the first one this week, money out negative. The van in the third week: `[0, 0, -500000]`. A weekly cost is repeated every week. `[]` when it changes nothing. |
+| `pay_weeks` | bill id to a week | When each bill is paid, `0` = this week. |
+| `chase` | list of invoice ids | The invoices to chase. |
+| `cost_cents` | integer cents | A cost used only to rank options (interest, a fee). What the option earns in all goes in below 0: a catering job that costs $9,000 now and pays $15,000 in the fifth week is `[-900000, 0, 0, 0, 1500000]` with `cost_cents` `-600000`. It moves no cash, so never put a price there alone. |
+
+An option that names none of the three changes, or a field not in this table, is refused and no run is used.
 
 ## A cut
 

@@ -6,7 +6,12 @@ release: V1.0
 question_patterns:
 - who owes me
 - which invoices to chase
-- early payment discount
+- customers are paying late
+- slow to pay me
+- paid my invoice
+- invoices paid
+- owe me
+- money they owe
 required_inputs:
 - CashPosition
 - Receivable[]

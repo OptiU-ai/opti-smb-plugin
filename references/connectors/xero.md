@@ -11,17 +11,20 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | Receivable | AmountDue | amount_cents |
 | Receivable | DueDate | due_date |
 | Receivable | Date | issued_date |
+| Receivable (contractors only) | The part of the invoice the client holds back until the work is accepted: an invoice line described Retainage (or Holdback), else the owner's tracking category or note. Xero has no standard retainage field, so when none exists ask the owner for the amount and never guess it. It is part of `amount_cents`, never extra | retainage_cents |
+| Receivable (contractors only) | The date the client releases that retainage, from the contract or the owner (never `DueDate`). Sent with `retainage_cents`; Opti refuses one without the other, and keeps the held amount out of the cash plan until this date | retainage_release_date |
 | Payable | Invoices(Type=ACCPAY).InvoiceID | id |
 | Payable | Contact.Name (hashed) | vendor_ref |
 | Payable | Contact.Name | name |
 | Payable | AmountDue | amount_cents |
 | Payable | DueDate | due_date |
+| `bill_payments` (RevenueSeries shape) | Payments(PaymentType=ACCPAYPAYMENT).Amount added up per week of `Date`, at least the last 8 full weeks. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
 | `trial_balance` line | ProfitAndLoss by month (one column per month): the row's account name. For a row under Cost of Sales, send `Cost of goods: <account name>` (Opti reads cost of goods from the name) | account |
 | `trial_balance` line | `income` for a row under an income section (Income, Revenue, Other Income); `expense` for a row under Cost of Sales or an expense section. Only these two words, never the source's own account type | type |
 | `trial_balance` line | The amount as the report shows it: income and expenses are both positive (a row the report shows negative stays negative). Never Debit - Credit, which turns income negative | amount_cents |
 | `trial_balance` line | The column's month as `YYYY-MM` | period |
 | RevenueSeries | ProfitAndLoss Revenue by week | week_start[], amount_cents[] |
-| `operating_costs` (RevenueSeries shape) | Bank and card money out by week, without bill payments and pay runs: BankTransactions(Type=SPEND) Total added up per week of `Date`, leaving out lines to wages and payroll tax accounts. Else cash basis ProfitAndLoss (paymentsOnly=true) Cost of Sales + expense rows by month, minus payroll accounts (wages, payroll taxes), accounts paid through bills, depreciation and amortization, each month spread over its weeks (the month's total x 12 / 52 a week) | week_start[], amount_cents[] |
+| `operating_costs` (RevenueSeries shape) | Bank and card money out by week, without bill payments and pay runs, and without sales tax payments (the sales are sent before tax): BankTransactions(Type=SPEND) Total added up per week of `Date`, leaving out lines to wages and payroll tax accounts. Else cash basis ProfitAndLoss (paymentsOnly=true) Cost of Sales + expense rows by month, minus payroll accounts (wages, payroll taxes), accounts paid through bills, depreciation and amortization, each month spread over its weeks (the month's total x 12 / 52 a week) | week_start[], amount_cents[] |
 
 `source` on every row = `xero`.
 
