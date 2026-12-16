@@ -17,7 +17,7 @@ Then show one table per topic, each row a tool or a board from those results wit
 | What-ifs | price, hours, a hire, a purchase, goal seek; a what-if is saved only when the owner keeps it |
 | Team | people, the accountant seat, comments |
 | Jobs | the job drafts above, and what is waiting |
-| Boards | every board from step 2, pinning a card, sharing a PDF link |
+| Boards | every board from step 2 (`boards` lists each with its one line), the Opti Atlas map of all boards ("Show my Opti Atlas"), pinning a card, sharing a PDF link |
 | Explain | "where does this figure come from?" for any board figure, with its six-step trace |
 
-Only list a tool or board that appeared in the live results. Write `Run <run_id>` under any figure you quote. Use tables and short lines, and say "Opti", never "Agent".
+Only list a tool or board that appeared in the live results. Write `Run <run_id>` under any figure you quote. Use tables and short lines, and call the product Opti.
