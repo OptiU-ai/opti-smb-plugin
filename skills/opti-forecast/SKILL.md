@@ -24,7 +24,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Presentation
 
-The Cash 13 weeks board (or a table): week, bad case, likely and good case balance (`p10_cents`, `p50_cents`, `p90_cents`, in whole dollars), odds below floor. One line naming the lowest week. End with `Run <run_id>` from the tool result (for a what-if, its sc_ id), and never show a figure without it (guardrails rule 13). Use tables and numbers; keep prose to one line.
+The Cash 13 weeks board (or a table): week, bad case, likely and good case balance (`p10_cents`, `p50_cents`, `p90_cents`, in whole dollars), odds below floor. One line naming the lowest week. End with `Run <run_id>` from the tool result (for a what-if, its sc_ id), and never show a figure without it (guardrails rule 13). Use tables and numbers; keep prose to one line. Name each driver by its `label` (for example "Spread effect (parts vs total)"), never its code (`median_adjustment`). An unsaved what-if (`saved: false`) shows its `saved_note` line.
 
 ## Shared rules (every Opti skill)
 
