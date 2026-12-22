@@ -86,10 +86,8 @@ const HIDE=new Set(["decision_id","run_id","user_id","unlimited","option_label"]
 // a ledger row names its chosen option in words (option_label, as the board app's ledger): never "Opti plan", the id
 function rowCell(r,c){return c==="option_id"&&r&&r.option_label?[String(r.option_label),false]:cell(c,r[c]);}
 const HIDE_IN={top_alerts:new Set(["id"])};
-// alert levels and the forecast's cash drivers (smb/engine/forecast.py) in the owner's words
+// alert levels in the owner's words; drivers and age buckets arrive in words from Opti (one source, G23)
 const LEVEL={critical:"Critical",warn:"Warning",info:"Info"};
-const DRIVERS={revenue_receipts:"Sales received",receivables_collected:"Invoices collected",bills_paid:"Bills paid",payroll:"Payroll"};
-const BUCKETS={current:"Not yet due","1_30":"1–30 days late","31_60":"31–60 days late","61_90":"61–90 days late","90_plus":"Over 90 days late",over_90:"Over 90 days late"};
 const ACT={call:"Call this week",remind:"Send reminder",late:"Late",not_due:"Not due yet",on_time:"On time"};
 let NAMES={};const ALIAS={},AKIND={vendor:0,customer:0};
 function alias(ref,kind){if(!ref)return "—";const nm=NAMES[kind]&&NAMES[kind][ref];if(nm)return String(nm);const k=kind+":"+ref;
@@ -104,7 +102,7 @@ function cell(k,v){if(v==null)return ["—",false];
  if(k==="vendor_ref")return [alias(v,"vendor"),false];if(k==="customer_ref")return [alias(v,"customer"),false];
  if(k==="bill_ids"&&Array.isArray(v))return [v.map(billName).join(" + "),false];if(k==="bill_id"||k==="id"||k==="invoice_id")return [billName(v),false];
  if(k==="change_pct"&&typeof v==="number")return [(v>0?"+":"")+v+"%",true];
- if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(k==="bucket")return [BUCKETS[v]||human(v),false];if(k==="action")return [ACT[v]||human(v),false];if(k==="option_id")return [human(v),false];if(k==="severity")return [LEVEL[v]||human(v),false];if(k==="driver")return [DRIVERS[v]||human(v),false];if(Array.isArray(v))return [v.join(", "),false];
+ if(/(_date|^due|^week_start)$/.test(k)&&typeof v==="string")return [short(v),false];if(k==="terms")return [String(v).replace(/^net(\d+)/i,"Net $1"),false];if(k==="bucket")return [human(v),false];if(k==="action")return [ACT[v]||human(v),false];if(k==="option_id")return [human(v),false];if(k==="severity")return [LEVEL[v]||human(v),false];if(k==="driver")return [human(v),false];if(Array.isArray(v))return [v.join(", "),false];
  if(typeof v==="object")return [JSON.stringify(v),false];
  if(/_cents$/.test(k)||k==="cents")return [fmtCents(v),true];
  if(/^p_|ratio|share/.test(k)&&typeof v==="number"&&v<=1)return [Math.round(v*1000)/10+"%",true];

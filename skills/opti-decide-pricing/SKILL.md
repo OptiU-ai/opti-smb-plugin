@@ -17,6 +17,8 @@ When the owner states a setting (a credit line and its rate, a purchase price, a
 
 When the owner names a percent ("raise prices 8%", "25% off"), send it as `price_change_pct` in `constraints`: without it Opti tests 5% up or 10% off, not their number.
 
+A discount for paying an invoice early ("2% off if they pay in 10 days") is not D07, which lowers the price of every sale. Opti does not score it yet: say so in one line and offer the chase list (D08).
+
 ## Tools
 
 - `opti_frame`

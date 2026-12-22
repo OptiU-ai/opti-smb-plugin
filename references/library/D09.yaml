@@ -30,6 +30,7 @@ optional_inputs:
 - constraints.hire_hours (weekly hours of the hire; 35 when not sent)
 - constraints.hire_wage_cents_per_hour or constraints.hire_monthly_cents (the hire's pay; the team's average when not sent, needed with nobody on payroll)
 - constraints.hire_cost_cents (one-time cost of hiring, not the pay; 300000 when not sent)
+- constraints.hire_start_date (YYYY-MM-DD the person starts; "next month" is the 1st of that month; this week when not sent)
 options_template:
 - No hire
 - Hire now
