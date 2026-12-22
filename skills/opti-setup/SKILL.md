@@ -12,7 +12,7 @@ An owner who says "try a sample business", "show me a demo" or "show me an examp
 
 1. Call `opti_status` to see plan and the saved profile (`sector`, `currency`, `cash_floor_cents`, `fiscal_week_start`, `people_count`, `timezone`).
 2. Ask only for fields that are empty (null) in `opti_status`: business name, sector (`sector`; pick from `../../references/sector-picker.md`, which maps every sector to its pack and lists the few Opti is not built for), `currency`, `cash_floor_cents` (lowest balance the owner is comfortable with), `fiscal_week_start` (week start day), `people_count`, `timezone` (ask which city the business is in and send its IANA name, for example `America/Chicago`; the Monday brief goes out at 7 am in it and every "today" follows it). For a field that is already saved, show the saved value as the default to keep ("Cash floor: $25,000, keep it?") instead of asking again. Never say a figure was worked out before a saved value unless a tool result says so.
-3. Check which connectors are available (QuickBooks, Xero, Stripe, Square, Shopify, Gusto, Opti Connect, files). A shop on Clover: Opti Connect if it works, else its dashboard exports (`../../references/connectors/clover.md`).
+3. Check which connectors are available (QuickBooks, Xero, Stripe, Square, Shopify, Gusto, Opti Connect, files). A shop on Clover: connect it now (`../../references/connectors/opti-connect.md`). Call `connect_start` with system `clover`, once for each store, and give the owner each link: they approve it, press Connect and type the emailed code. Check with `connect_systems`, then read every store in one `opti_forecast` call with `connected`, together with the bank balance, bills and payroll. Only when Opti Connect is not available, use the shop's dashboard exports (`../../references/connectors/clover.md`).
 4. Call `opti_profile` with the answers and the sector (an id from the picker, or its pack key) as `sector_pack`: `opti_status` shows it as `sector`, but `opti_profile` refuses that name. Opti and Opti Pro both have every sector pack. If `opti_profile` says Opti is not built for that sector, tell the owner those words as they are and change nothing.
 5. Once cash, bills and sales are in (and weekly operating costs: rent, card purchases, supplies, anything paid that is not a bill or payroll; without them cash reads high, so ask for them if no connector has them), offer a first decision so the ledger and Decision Score start on day one: "Want Opti to check which bills can wait? It uses one run." Only on the owner's yes, call `opti_run` with `D05` (When to pay which bills; or the decision the owner names), show Opti's pick, and call `opti_commit` only after the owner approves it. Then say when the first check-back is.
 6. Offer the Home board (opti-boards).
@@ -21,6 +21,8 @@ An owner who says "try a sample business", "show me a demo" or "show me an examp
 
 - `opti_status`
 - `opti_profile`
+- `connect_start` and `connect_systems` (Opti Connect: a shop on Clover)
+- `opti_forecast` (the first forecast, with the connected stores)
 - `opti_run` (first decision, only on the owner's yes)
 - `opti_commit` (only after the owner approves)
 - `opti_boards` (the sample business, and the Home board)

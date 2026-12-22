@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Read PayrollSchedule totals only (Gusto map). Never send a named person's pay.
+1. Read PayrollSchedule totals only (Gusto map). Never send a named person's pay. For a store connected with Opti Connect, `opti_forecast` with `connected` (`../../references/connectors/opti-connect.md`) saves the hours the whole team worked, and Opti takes the weekly hours from them: ask for `current_weekly_hours` only when `opti_frame` lists it as missing.
 2. Call `opti_frame` with the `decision_id` (D09 hire or D11 hours) then `opti_run`.
 3. Hire (D09): what to send in `constraints`, and what the run does with it.
    - `gross_margin` only when the owner names one (a share: 48% is `0.48`). Not sent, Opti takes it from the latest month of the business's books (the caveat says "from your books" and the month). With no books, or a month that lost money on the goods, it uses the sector's figure and the caveat says "sector prior unless sent". Say which one in one line.
