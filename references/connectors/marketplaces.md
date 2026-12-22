@@ -13,7 +13,7 @@ A marketplace row carries no vendor or customer name; if you add one, key it as 
 | `payout` | Settlement report, one row per settlement: `Settlement ID`, `Start date`, `End date`, `Deposit date`, `Gross sales`, `Refunds`, `Fees`, `Net payout`, `Status` (Paid, Scheduled, Held) | payout_ref, period_start, period_end, gross_cents, returns_cents, fees_cents, net_cents, expected_date, status |
 
 If the daily report has no cost of goods, ask the owner what share of their sales the goods cost and use it as the
-owner's own Setting; never guess one. A settlement whose net is not sales less refunds less fees is not sent: show the
+owner's own Setting; never guess one. Send it as `cogs_share` from 0 to 1: the owner's "42%" is `0.42`, never `42`. A settlement whose net is not sales less refunds less fees is not sent: show the
 owner both figures and ask which column was misread (G7). Leave out a cell that starts with `=`, `+` or `@` and a cell
 that looks like a card number: the file is not read.
 
