@@ -35,7 +35,7 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | `trial_balance` line | `income` for a row under Income or Other Income; `expense` for a row under Cost of Goods Sold, Expenses or Other Expenses. Only these two words, never the source's own account type | type |
 | `trial_balance` line | The amount as the report shows it: income and expenses are both positive (a row the report shows negative stays negative). Never Debit - Credit, which turns income negative | amount_cents |
 | `trial_balance` line | The column's month as `YYYY-MM`. The month so far may be sent: the profit cards leave it out until the books are sent again after it ends | period |
-| RevenueSeries | ProfitAndLoss Income by week (summarize_column_by=Week) | week_start[], amount_cents[] |
+| RevenueSeries | ProfitAndLoss Income by week (summarize_column_by=Week). It holds invoiced sales, so a business with open invoices sends `includes_invoiced` true with it | week_start[], amount_cents[], includes_invoiced |
 | `operating_costs` (RevenueSeries shape) | Bank and card money out by week, without bill payments and pay runs, and without sales tax payments (the sales are sent before tax). Else cash basis ProfitAndLoss Expenses + Cost of Goods Sold by week (summarize_column_by=Week), minus payroll accounts (wages, payroll taxes), accounts paid through bills, depreciation and amortization | week_start[], amount_cents[] |
 
 `source` on every row = `quickbooks`.
