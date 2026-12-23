@@ -37,7 +37,7 @@ A `trial_balance` line's `period` is the period its amount covers, written `2026
 | `trial_balance` | list | `account`, `type`, `amount_cents`, `period` | `currency`, `scenario`, `source` | optional |
 | `daily_revenue` | one object | `day`, `amount_cents` | `currency`, `source` | optional |
 | `operating_costs` | one object | `week_start`, `amount_cents` | `currency`, `channel`, `source` | optional |
-| `sales_hour` | list | `day`, `hour`, `net_cents`, `source` | `currency`, `transactions` | required |
+| `sales_hour` | list | `day`, `hour`, `net_cents`, `source` | `currency`, `transactions`, `site` (the store, when there is more than one) | required |
 | `item_cost` | list | `item_ref`, `effective_from`, `unit_cost_cents`, `source` | `currency` | required |
 | `waste_day` | list | `day`, `category`, `cost_cents`, `source` | `currency` | required |
 | `membership_day` | list | `day`, `active`, `mrr_cents`, `source` | `currency`, `joined`, `cancelled` | required |

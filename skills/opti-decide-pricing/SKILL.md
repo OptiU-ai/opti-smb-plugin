@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Read ProductRevenue from Stripe, Square or Shopify.
+1. Read ProductRevenue from Stripe, Square or Shopify. For a store connected with Opti Connect, `opti_forecast` with `connected` (`../../references/connectors/opti-connect.md`) reads and saves the items' sales and costs itself.
 2. Call `opti_frame` with the `decision_id` (D06 price change or D07 discount) then `opti_run`.
 3. Commit after approval.
 
