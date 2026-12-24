@@ -29,7 +29,7 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | Payable | AP aging detail row: Vendor | name |
 | Payable | AP aging detail row: Open Balance | amount_cents |
 | Payable | AP aging detail row: Due Date | due_date |
-| Payable | AP aging detail row: Terms, or the bill's terms (leave it out when there are none; needs Opti with optional terms) | terms |
+| Payable | AP aging detail row: Terms, or the bill's terms; with none, the days from the bill's date to its due date, as `Net 15`. Send it on every bill: Opti reads from it how soon the next bills come | terms |
 | `bill_payments` (RevenueSeries shape) | Bill Payment transactions (TotalAmt by TxnDate), or the bank's bill payment lines, added up per week, at least the last 8 full weeks. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
 | `trial_balance` line | ProfitAndLoss by month (summarize_column_by=Month): the row's account name. For a row under Cost of Goods Sold, send `Cost of goods: <account name>` (Opti reads cost of goods from the name) | account |
 | `trial_balance` line | `income` for a row under Income or Other Income; `expense` for a row under Cost of Goods Sold, Expenses or Other Expenses. Only these two words, never the source's own account type | type |
