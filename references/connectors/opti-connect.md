@@ -14,7 +14,7 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | Receivable | connect_read table=invoice: the rows as they are (a contractor's `retainage_cents` and `retainage_release_date` go together, both or neither) | every field |
 | SalesHour | connect_read table=sales_hour: `net_cents` and `transactions` for each `day` and `hour`, the rows as they are (Clover gives them; Toast and Square give them when the owner shares the hourly report) | every field |
 | ItemCost | connect_read table=item_cost: the unit cost of an item from `effective_from` on (`unit_cost_cents`), the rows as they are | every field |
-| SkuSeries | connect_read table=item_stock: `on_hand_units`, the units a store has counted now, one row per item with a count above zero. Not needed when the forecast reads the stores itself: it adds the counts and the weekly units for a reorder | on_hand_units |
+| SkuSeries | connect_read table=item_stock: `name` and `on_hand_units`, the units a store has counted now, one row per item with a count above zero. Not needed when the forecast reads the stores itself: it adds the counts and the weekly units for a reorder | on_hand_units |
 | WasteDay | connect_read table=waste_day: `cost_cents` thrown away per `category` and `day`, at cost, the rows as they are | every field |
 | MembershipDay | connect_read table=membership_day: `active`, `joined`, `cancelled` and `mrr_cents` per `day`; counts only, never a member | every field |
 | WeatherDay | connect_read table=weather_day: `rain_mm` and `temp_max_c` per `day`, the rows as they are | every field |
