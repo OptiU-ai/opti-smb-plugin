@@ -38,7 +38,7 @@ A `trial_balance` line's `period` is the period its amount covers, written `2026
 | `payroll` | one object | `frequency`, `next_date`, `amount_cents` | `currency`, `source` | optional |
 | `revenue` | one object | `week_start`, `amount_cents` | `currency`, `channel`, `source`, `includes_invoiced` (true when these sales hold invoiced work too, as the income of a profit and loss does: the open invoices are then not counted on top; false when they leave it out) | optional |
 | `products` | list | `product_ref`, `week_start`, `amount_cents` | `currency`, `channel`, `category`, `cost_cents`, `source` | optional |
-| `skus` | list | `sku`, `week_start`, `amount_cents` | `currency`, `channel`, `units`, `source`, `name`, `on_hand_units`, `lead_time_days` or `lead_time_weeks` (the same fact; send one), `min_order_units`, `unit_cost_cents` | optional |
+| `skus` | list | `sku`, `week_start`, `amount_cents` | `currency`, `channel`, `units`, `source`, `name`, `on_hand_units`, `lead_time_days` or `lead_time_weeks` (the same fact; send one), `min_order_units`, `unit_cost_cents`, `new_stores` (leave it out: Opti fills it from the registers it reads) | optional |
 | `channels` | list | `channel`, `week_start`, `amount_cents` | `currency`, `source` | optional |
 | `trial_balance` | list | `account`, `type`, `amount_cents`, `period` | `currency`, `scenario`, `source` | optional |
 | `daily_revenue` | one object | `day`, `amount_cents` | `currency`, `source` | optional |

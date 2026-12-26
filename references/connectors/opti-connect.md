@@ -10,7 +10,7 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | SkuSeries | connect_read table=item_day, one series per `item_ref` | sku |
 | SkuSeries | connect_read table=item_day: `net_cents` and `units` added up per week, the same weeks for both | week_start[], amount_cents[], units[] |
 | Payable | connect_read table=bill: the rows as they are | every field |
-| `bill_payments` (RevenueSeries shape) | connect_read table=bank_line: only the bill payment lines (tell them apart by `description`), as positive amounts added up per week of `day`, at least the last 8 full weeks. Weeks start Monday. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
+| `bill_payments` (RevenueSeries shape) | connect_read table=bank_line: only the bill payment lines (tell them apart by `description`), as positive amounts added up per week of `day`, at least the last 9 full weeks. Weeks start Monday. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
 | Receivable | connect_read table=invoice: the rows as they are (a contractor's `retainage_cents` and `retainage_release_date` go together, both or neither) | every field |
 | SalesHour | connect_read table=sales_hour: `net_cents` and `transactions` for each `day` and `hour`, the rows as they are (Clover gives them; Toast and Square give them when the owner shares the hourly report) | every field |
 | ItemCost | connect_read table=item_cost: the unit cost of an item from `effective_from` on (`unit_cost_cents`), the rows as they are | every field |
