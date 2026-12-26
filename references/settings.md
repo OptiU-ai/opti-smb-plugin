@@ -20,9 +20,10 @@ Money is integer cents (`2000000` = $20,000). A share is a number from 0 to 1 (`
 | `must_buy` | D03 | `true` or `false` | `false` | `true` when the purchase has to happen this quarter, so "do not buy" is not offered. |
 | `chase_cost_cents` | D08 | integer cents | 2500 | What one chase costs in the owner's time. |
 | `max_chases` | D08 | whole number, 1 or more | 10 | The most invoices the owner can chase. |
-| `cover_weeks` | D10 | whole weeks, 1 to 52 | 6 | How many weeks of sales the stock should cover after the delivery. |
+| `cover_weeks` | D10 | whole weeks, 1 to 52 | 6 | How many weeks of sales the stock should cover after the delivery. When it is not sent and no order for 6 weeks fits the cash, Opti plans one for fewer weeks and says so. |
 | `safety_weeks` | D10 | whole weeks, 0 to 26 | 2 | An item is low (and ordered) only while its stock lasts fewer weeks than its lead time plus this. |
 | `spend_cap_cents` | D10 | integer cents | the cash above the floor | The most the owner will spend on this order; it can only lower the cap Opti works out. |
+| `usual_bills_are_stock` | D10 | `true` or `false` | `true` | `false` when the money in `bill_payments` is not for stock (subcontractors, for example): the order then comes on top of those bills. Opti keeps the owner's last answer. |
 | `cost_ratio` | D06, D07 | share, 0 to 1 | the books' latest month, else 1 minus the sector's gross margin | Cost of goods as a share of sales. A product's own `cost_cents` wins when sent. |
 | `elasticity` | D06, D07 | number, -10 to 0 | the sector's figure | How volume moves with price: `-1.2` means volume falls 1.2% for each 1% price rise. |
 | `price_change_pct` | D06, D07 | percent, 1 to 60 either way | none: Opti tests 5% up, or 10% off | The change the owner named: `8` for "raise prices 8%", `-5` for "lower prices 5%", `25` for "25% off". Opti tests it next to its own plan. |
@@ -60,6 +61,7 @@ When the owner names their own plan ("what if I buy the $5,000 van in three week
 | `pay_weeks` | bill id to a week | When each bill is paid, `0` = this week. |
 | `chase` | list of invoice ids | The invoices to chase. |
 | `cost_cents` | integer cents | A cost used only to rank options (interest, a fee). What the option earns in all goes in below 0: a catering job that costs $9,000 now and pays $15,000 in the fifth week is `[-900000, 0, 0, 0, 1500000]` with `cost_cents` `-600000`. It moves no cash, so never put a price there alone. |
+| `stock_items` | list of skus | D10 only: the items an order of stock buys, as in `skus`. The order then takes the place of the usual bills after it. Leave it out for a van or a cooler. |
 
 An option that names none of the three changes, or a field not in this table, is refused and no run is used.
 
