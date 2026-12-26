@@ -18,7 +18,7 @@ Money: convert to integer cents (`round(amount*100)`) with the ISO currency. Dat
 | Payable | Contact.Name | name |
 | Payable | AmountDue | amount_cents |
 | Payable | DueDate | due_date |
-| `bill_payments` (RevenueSeries shape) | Payments(PaymentType=ACCPAYPAYMENT).Amount added up per week of `Date`, at least the last 8 full weeks. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
+| `bill_payments` (RevenueSeries shape) | Payments(PaymentType=ACCPAYPAYMENT).Amount added up per week of `Date`, at least the last 9 full weeks. Bills that have not arrived yet are counted from it | week_start[], amount_cents[] |
 | `trial_balance` line | ProfitAndLoss by month (one column per month): the row's account name. For a row under Cost of Sales, send `Cost of goods: <account name>` (Opti reads cost of goods from the name) | account |
 | `trial_balance` line | `income` for a row under an income section (Income, Revenue, Other Income); `expense` for a row under Cost of Sales or an expense section. Only these two words, never the source's own account type | type |
 | `trial_balance` line | The amount as the report shows it: income and expenses are both positive (a row the report shows negative stays negative). Never Debit - Credit, which turns income negative | amount_cents |

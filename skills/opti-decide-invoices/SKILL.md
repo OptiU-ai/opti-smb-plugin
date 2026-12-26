@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Read Receivable[] (customer refs hashed) from the books connector.
+1. Get the open invoices as `receivables`: from the books or invoicing system connected in Claude, else from the owner's file (opti-file-intake); the ones saved already are used as they are. When the owner only asks who owes them, open the Invoices board (`opti_boards`, board `invoices`: free) and answer from it; run D08 when they want to know whom to call first.
 2. Call `opti_frame` with `decision_id` D08 then `opti_run` (D08). Opti and Opti Pro add the collections optimizer (an older Essentials account gets scored options only). Opti does not score payment terms or a discount for paying early yet: if the owner asks about either, say so in one line and offer the chase list.
 3. Commit the chase list only after approval. If the `opti_commit` reply has `replaces`, tell the owner in one line which older plan it replaced (that plan no longer counts and has nothing left to check).
 
@@ -19,12 +19,13 @@ When the owner states a setting (a credit line and its rate, a purchase price, a
 
 - `opti_frame`
 - `opti_run`
+- `opti_boards`
 - `opti_explain`
 - `opti_commit`
 
 ## Presentation
 
-The Invoices board: ranked call list, amount, days late, expected cash by week. Use tables and numbers; keep prose to one line. The call list holds only invoices past their due date: when the run says no invoice is late yet, say that in one line and never suggest calling a customer whose invoice is not due.
+The Invoices board: ranked call list, amount, days late, and what each call is expected to bring (`expected_gain_cents` of the run's plan rows). Opti gives no cash by week from the calls. Use tables and numbers; keep prose to one line. The call list holds only invoices past their due date: when the run says no invoice is late yet, say that in one line and never suggest calling a customer whose invoice is not due.
 
 ## Shared rules (every Opti skill)
 

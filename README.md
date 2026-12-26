@@ -9,7 +9,7 @@ read-only connector for open-API systems such as Clover and Shopmonkey.
 |---|---|
 | `.claude-plugin/plugin.json`, `.mcp.json` | Manifest and the two MCP servers |
 | `skills/` | 17 skills (router, setup, file intake, snap a bill, forecast, decision desks, check-back, brief, explain, boards, guardrails) |
-| `commands/` | `/opti`, `/opti-cash`, `/opti-vendors`, `/opti-invoices`, `/opti-decide`, `/opti-ledger`, `/opti-brief`, `/opti-billing` |
+| `commands/` | `/opti`, `/opti-cash`, `/opti-vendors`, `/opti-invoices`, `/opti-decide`, `/opti-ledger`, `/opti-brief`, `/opti-billing`, `/opti-home`, `/opti-questions` |
 | `references/library/` | Decision library D00–D16 (framing only) |
 | `references/connectors/` | Field maps from connectors to Opti input types |
 | `references/sectors/` | 10 sector overlays |

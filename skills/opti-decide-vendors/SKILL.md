@@ -9,7 +9,7 @@ Claude thinks. Opti decides. Minimum plan: **Opti**.
 
 ## Steps
 
-1. Read Payable[] and vendor history from the books connector.
+1. Get the open bills as `payables`: from the books connected in Claude, else from the owner's file (opti-file-intake); the ones saved already are used as they are.
 2. Call `opti_frame` with `decision_id` D05 then `opti_run` (D05). On Opti and Opti Pro the pay-timing optimizer builds the plan (an older Essentials account gets options scored by the forecaster only).
 3. Call `opti_explain` on the run. If its `summary_facts` has `held_duplicates`, tell the owner which bill Opti held as a possible duplicate (that fact's `label`, or the Bills board's `held_bill_words`, which name it by vendor, amount and due date; never the bill ids in its `text` or in `held_bill_ids`) and that the plan does not pay it until they tell you it is a real bill, not one sent twice; if the fact is absent, say Opti found no duplicate in the bills sent. A vendor's price rise is on the Bills board (`opti_boards`, board `vendors`), not in the run. The run's `tripwires` are the rules Opti watches after approval, not findings: never present one as something that happened, and call them alerts, never tripwires.
 4. Commit only after the owner approves. If the `opti_commit` reply has `replaces`, tell the owner in one line which older plan it replaced (that plan no longer counts and has nothing left to check).
