@@ -61,7 +61,7 @@ When the owner names their own plan ("what if I buy the $5,000 van in three week
 | `pay_weeks` | bill id to a week | When each bill is paid, `0` = this week. |
 | `chase` | list of invoice ids | The invoices to chase. |
 | `cost_cents` | integer cents | A cost used only to rank options (interest, a fee). What the option earns in all goes in below 0: a catering job that costs $9,000 now and pays $15,000 in the fifth week is `[-900000, 0, 0, 0, 1500000]` with `cost_cents` `-600000`. It moves no cash, so never put a price there alone. |
-| `stock_items` | list of skus | D10 only: the items an order of stock buys, as in `skus`. The order then takes the place of the usual bills after it. Leave it out for a van or a cooler. |
+| `stock_items` | sku to whole units | D10 only: what an order of stock buys, `{"milk": 40, "eggs": 180}`, with the units the owner said and the skus as in `skus`. The money in `cash_delta_cents_by_week` is their units times `unit_cost_cents`: when the two are more than 1% apart, or an item has no unit cost, the run is refused with what to send or ask. A plain list of skus still works: Opti then splits the money itself, says so, and does not recommend that option. The order takes the place of the usual bills after it. Leave it out for a van or a cooler. |
 
 An option that names none of the three changes, or a field not in this table, is refused and no run is used.
 
