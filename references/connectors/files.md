@@ -25,7 +25,7 @@ A long report by day goes in as one run a store inside `sales_day`, not as a row
 
 Whole lists: `trial_balance`, `bank_line`, `processor_fee`, `channel_day`, `payout` and `bill_history` do not take `add_to_saved`. A new month or one corrected line goes in with the whole list, old rows and new ones. A `bank_line` keeps the bank's own text in `description`: Opti tells card deposits and pay runs by it.
 
-Counts: `units` and `on_hand_units` are whole numbers, 0 or more. A stock count below zero goes in as 0. An item sold by weight goes in a smaller unit (ounces for pounds), with its unit cost for that same unit. A refund comes off the units of its day, 0 when more came back than was sold. `refunds_cents` and `returns_cents` are what was given back, as positive amounts. A `channel_day`'s `gross_cents` leaves the sales tax out.
+Counts: `units` and `on_hand_units` are whole numbers, 0 or more. A stock count below zero goes in as 0. An item sold by weight goes in a smaller unit (ounces for pounds), with its unit cost for that same unit. A refund comes off the units of its day, 0 when more came back than was sold. `refunds_cents` and `returns_cents` are what was given back, as positive amounts. A `channel_day`'s `gross_cents` leaves the sales tax out; when the file has no ad spend or no cost of goods, leave `ad_spend_cents` or `cogs_cents` out, never 0.
 
 A `trial_balance` line's `period` is the period its amount covers, written `2026-11` for a month (best), `2026-Q4` for a quarter, `2026` for a year or `2026-W49` for a week. Opti refuses any other shape (`Nov 2026`, a half year, a full date).
 
@@ -38,7 +38,7 @@ A `trial_balance` line's `period` is the period its amount covers, written `2026
 | `payroll` | one object | `frequency`, `next_date`, `amount_cents` | `currency`, `source` | optional |
 | `revenue` | one object | `week_start`, `amount_cents` | `currency`, `channel`, `source`, `includes_invoiced` (true when these sales hold invoiced work too, as the income of a profit and loss does: the open invoices are then not counted on top; false when they leave it out) | optional |
 | `products` | list | `product_ref`, `week_start`, `amount_cents` | `currency`, `channel`, `category`, `cost_cents`, `source` | optional |
-| `skus` | list | `sku`, `week_start`, `amount_cents` | `currency`, `channel`, `units`, `source`, `name`, `on_hand_units`, `lead_time_days` or `lead_time_weeks` (the same fact; send one), `min_order_units`, `unit_cost_cents`, `new_stores` (leave it out: Opti fills it from the registers it reads) | optional |
+| `skus` | list | `sku`, `week_start`, `amount_cents` | `currency`, `channel`, `units`, `source`, `name`, `on_hand_units`, `lead_time_days` or `lead_time_weeks` (the same fact; send one), `min_order_units`, `unit_cost_cents`, `new_stores` and `some_on_hand_units` (leave both out: Opti fills them from the registers it reads) | optional |
 | `channels` | list | `channel`, `week_start`, `amount_cents` | `currency`, `source` | optional |
 | `trial_balance` | list | `account`, `type`, `amount_cents`, `period` | `currency`, `scenario`, `source` | optional |
 | `daily_revenue` | one object | `day`, `amount_cents` | `currency`, `source` | optional |

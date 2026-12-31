@@ -44,6 +44,7 @@ An item's lead time, stock count, unit cost and minimum order are item data, not
 | Field | Unit | What it is |
 |---|---|---|
 | `lead_time_weeks` | whole weeks, 0 to 52 | Weeks from order to arrival. 13 weeks or more: the order lands after the 13 weeks Opti looks at, so the item is listed as not ordered with that reason. |
+| `lead_time_days` | whole days, 0 to 365 | The same in days, when the owner says days ("it comes in 3 days"). Send one of the two. |
 | `on_hand_units` | whole units, 0 or more | Units in stock today. |
 | `unit_cost_cents` | integer cents, 0 or more | What one unit costs to buy. |
 | `min_order_units` | whole units, 1 or more | The supplier's smallest order; an order rounds up to a multiple of it. |
