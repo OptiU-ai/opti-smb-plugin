@@ -20,7 +20,7 @@ required_inputs:
 - RevenueSeries (weekly sales)
 optional_inputs:
 - lead_time_weeks (0 to 52) or lead_time_days (1 week when not sent)
-- item_changes on opti_run (one item's lead_time_weeks, on_hand_units, unit_cost_cents or min_order_units; the history stays)
+- item_changes on opti_run (one item's lead_time_weeks or lead_time_days, on_hand_units, unit_cost_cents or min_order_units; the history stays)
 - min_order_units (1 or more; an order rounds up to a multiple of it)
 - constraints.cover_weeks (1 to 52, default 6)
 - constraints.safety_weeks (0 to 26, default 2: an item is low when its stock lasts fewer weeks than its lead time plus this)
